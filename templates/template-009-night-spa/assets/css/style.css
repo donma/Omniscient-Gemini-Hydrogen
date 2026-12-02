@@ -1,0 +1,1140 @@
+/* ==========================================================================
+   MISTWOOD 霧森夜癒 — Night Spa (T009)
+   Deep Forest Green & Charcoal Sensory Design System
+   ========================================================================== */
+
+:root {
+  --bg-deep: #0b1410;
+  --bg-surface: #13221c;
+  --bg-elevated: #182b23;
+  --bg-glass: rgba(11, 20, 16, 0.86);
+  --sage: #9db8a0;
+  --sage-bright: #b8d2bb;
+  --sage-soft: rgba(157, 184, 160, 0.14);
+  --text-mist: #e9ede9;
+  --text-secondary: #bcc8bd;
+  --text-muted: #93a695;
+  --border-hairline: rgba(157, 184, 160, 0.22);
+  --border-subtle: rgba(233, 237, 233, 0.1);
+  --shadow-deep: 0 24px 60px rgba(3, 8, 6, 0.65);
+  --font-serif-en: 'Cormorant Garamond', Georgia, serif;
+  --font-serif-tc: 'Noto Serif TC', 'Cormorant Garamond', serif;
+  --font-sans-tc: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 9999px;
+  --transition: 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  background-color: var(--bg-deep);
+  color: var(--text-mist);
+}
+
+body {
+  font-family: var(--font-sans-tc);
+  background-color: var(--bg-deep);
+  color: var(--text-mist);
+  line-height: 1.75;
+  letter-spacing: 0.02em;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--transition), background-color var(--transition), border-color var(--transition), transform var(--transition);
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+.container {
+  width: min(1240px, 90vw);
+  margin: 0 auto;
+}
+
+.section {
+  padding: 6.5rem 0;
+  position: relative;
+}
+
+.section--surface {
+  background-color: var(--bg-surface);
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.section-header {
+  max-width: 720px;
+  margin-bottom: 3.5rem;
+}
+
+.section-header--center {
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-serif-en);
+  font-size: 0.85rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--sage);
+  margin-bottom: 0.9rem;
+}
+
+.eyebrow::before {
+  content: '';
+  width: 24px;
+  height: 1px;
+  background-color: var(--sage);
+  opacity: 0.7;
+}
+
+.section-header--center .eyebrow::after {
+  content: '';
+  width: 24px;
+  height: 1px;
+  background-color: var(--sage);
+  opacity: 0.7;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-serif-tc);
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--text-mist);
+}
+
+.section-title {
+  font-size: clamp(1.9rem, 3.4vw, 2.85rem);
+  margin-bottom: 1rem;
+  letter-spacing: 0.04em;
+}
+
+.section-desc {
+  color: var(--text-secondary);
+  font-size: 1rem;
+  line-height: 1.85;
+}
+
+/* ==========================================================================
+   Buttons & Soft Sage Pill CTAs
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.9rem 2rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  transition: all var(--transition);
+}
+
+.btn-sage {
+  background-color: var(--sage);
+  color: #0b1410;
+  box-shadow: 0 8px 28px rgba(157, 184, 160, 0.22);
+}
+
+.btn-sage:hover,
+.btn-sage:focus-visible {
+  background-color: var(--sage-bright);
+  color: #08100c;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(157, 184, 160, 0.34);
+}
+
+.btn-outline {
+  border: 1px solid var(--border-hairline);
+  color: var(--text-mist);
+  background-color: rgba(19, 34, 28, 0.55);
+}
+
+.btn-outline:hover,
+.btn-outline:focus-visible {
+  border-color: var(--sage);
+  background-color: var(--sage-soft);
+  color: var(--sage-bright);
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   Serene Centered-Logo Split Navigation + Right Mobile Drawer
+   ========================================================================== */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  padding: 1.1rem 0;
+  transition: background-color var(--transition), padding var(--transition), border-color var(--transition);
+  border-bottom: 1px solid transparent;
+}
+
+.site-header.is-scrolled {
+  background-color: var(--bg-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  padding: 0.8rem 0;
+  border-bottom-color: var(--border-hairline);
+}
+
+.nav-split {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1.25rem;
+  width: min(1420px, 95vw);
+  margin: 0 auto;
+}
+
+.nav-group {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+}
+
+.nav-group--left {
+  justify-content: flex-end;
+}
+
+.nav-group--right {
+  justify-content: flex-start;
+}
+
+.nav-link {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  padding: 0.35rem 0.15rem;
+  position: relative;
+  letter-spacing: 0.04em;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 1px;
+  background-color: var(--sage);
+  transition: width var(--transition);
+}
+
+.nav-link:hover,
+.nav-link:focus-visible,
+.nav-link.is-active {
+  color: var(--text-mist);
+}
+
+.nav-link:hover::after,
+.nav-link.is-active::after {
+  width: 100%;
+}
+
+.nav-link.is-active {
+  color: var(--sage-bright);
+  font-weight: 500;
+}
+
+.nav-cta-pill {
+  background-color: var(--sage);
+  color: #0b1410;
+  padding: 0.5rem 1.15rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+  letter-spacing: 0.04em;
+}
+
+.nav-cta-pill:hover,
+.nav-cta-pill:focus-visible {
+  background-color: var(--sage-bright);
+  color: #08100c;
+}
+
+.brand-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0 0.9rem;
+}
+
+.brand-logo__en {
+  font-family: var(--font-serif-en);
+  font-size: 1.4rem;
+  letter-spacing: 0.28em;
+  font-weight: 500;
+  color: var(--text-mist);
+  line-height: 1.1;
+}
+
+.brand-logo__tc {
+  font-family: var(--font-serif-tc);
+  font-size: 0.72rem;
+  letter-spacing: 0.32em;
+  color: var(--sage);
+  margin-top: 0.15rem;
+}
+
+.mobile-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--border-hairline);
+  background-color: rgba(19, 34, 28, 0.75);
+  align-items: center;
+}
+
+.mobile-toggle span {
+  display: block;
+  width: 18px;
+  height: 1.5px;
+  background-color: var(--text-mist);
+  transition: transform var(--transition), opacity var(--transition);
+}
+
+/* Right Mobile Drawer */
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(4, 9, 7, 0.72);
+  backdrop-filter: blur(6px);
+  z-index: 1100;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition);
+}
+
+.drawer-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.mobile-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(360px, 88vw);
+  background-color: #0f1c16;
+  border-left: 1px solid var(--border-hairline);
+  z-index: 1200;
+  padding: 2rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform var(--transition);
+  overflow-y: auto;
+}
+
+.mobile-drawer.is-open {
+  transform: translateX(0);
+}
+
+.drawer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border-subtle);
+  margin-bottom: 1.5rem;
+}
+
+.drawer-close {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--border-hairline);
+  color: var(--text-mist);
+  font-size: 1.2rem;
+  display: grid;
+  place-items: center;
+}
+
+.drawer-close:hover {
+  background-color: var(--sage-soft);
+  color: var(--sage-bright);
+}
+
+.drawer-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 2rem;
+}
+
+.drawer-nav a {
+  padding: 0.75rem 0.9rem;
+  border-radius: var(--radius-sm);
+  font-size: 1rem;
+  color: var(--text-mist);
+  border-left: 2px solid transparent;
+}
+
+.drawer-nav a:hover,
+.drawer-nav a.is-active {
+  background-color: var(--sage-soft);
+  color: var(--sage-bright);
+  border-left-color: var(--sage);
+}
+
+.drawer-footer {
+  margin-top: auto;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* ==========================================================================
+   Misty Botanical Fullscreen Sensory Hero & Subpage Hero
+   ========================================================================== */
+.hero-sensory {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 8rem 1.5rem 6rem;
+  overflow: hidden;
+}
+
+.hero-sensory__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.45) saturate(0.85);
+  transform: scale(1.03);
+}
+
+.hero-sensory__mist {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 38%, rgba(157, 184, 160, 0.14) 0%, transparent 55%),
+    linear-gradient(180deg, rgba(11, 20, 16, 0.72) 0%, rgba(11, 20, 16, 0.42) 48%, rgba(11, 20, 16, 0.96) 100%);
+}
+
+.hero-sensory__content {
+  position: relative;
+  z-index: 2;
+  max-width: 820px;
+}
+
+.quiet-hours-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.45rem 1.1rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-hairline);
+  background-color: rgba(19, 34, 28, 0.72);
+  color: var(--sage-bright);
+  font-size: 0.8rem;
+  letter-spacing: 0.16em;
+  margin-bottom: 1.8rem;
+}
+
+.quiet-hours-badge::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--sage);
+  box-shadow: 0 0 10px var(--sage);
+}
+
+.hero-sensory__title {
+  font-size: clamp(2.4rem, 5.4vw, 4.4rem);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  line-height: 1.22;
+  margin-bottom: 1.4rem;
+}
+
+.hero-sensory__subtitle {
+  font-size: clamp(1rem, 1.5vw, 1.15rem);
+  color: var(--text-secondary);
+  max-width: 620px;
+  margin: 0 auto 2.5rem;
+  line-height: 1.9;
+}
+
+.hero-sensory__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.scroll-cue {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-serif-en);
+  font-size: 0.75rem;
+  letter-spacing: 0.25em;
+  color: var(--sage);
+}
+
+.scroll-cue__line {
+  width: 1px;
+  height: 42px;
+  background: linear-gradient(to bottom, var(--sage), transparent);
+}
+
+/* Subpage Hero Banner */
+.page-hero {
+  position: relative;
+  padding: 10.5rem 0 5rem;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.page-hero__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.32) saturate(0.8);
+}
+
+.page-hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(11, 20, 16, 0.85) 0%, rgba(11, 20, 16, 0.65) 55%, var(--bg-deep) 100%);
+}
+
+.page-hero__inner {
+  position: relative;
+  z-index: 2;
+  max-width: 760px;
+}
+
+.page-hero__title {
+  font-size: clamp(2.1rem, 4vw, 3.2rem);
+  margin-bottom: 1rem;
+  letter-spacing: 0.05em;
+}
+
+.page-hero__lead {
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+  line-height: 1.85;
+}
+
+/* ==========================================================================
+   Sensory Pillars & Philosophy Split
+   ========================================================================== */
+.split-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.media-frame {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-deep);
+}
+
+.media-frame img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.media-frame--tall img {
+  aspect-ratio: 4 / 5;
+}
+
+.pillars-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+  margin-top: 2rem;
+}
+
+.pillar-item {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+}
+
+.pillar-item__num {
+  font-family: var(--font-serif-en);
+  color: var(--sage);
+  font-size: 1.1rem;
+  letter-spacing: 0.14em;
+  display: block;
+  margin-bottom: 0.35rem;
+}
+
+.pillar-item__title {
+  font-size: 1.05rem;
+  margin-bottom: 0.35rem;
+}
+
+.pillar-item__text {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   Vertical Ritual Timeline with Duration
+   ========================================================================== */
+.ritual-timeline {
+  position: relative;
+  max-width: 920px;
+  margin: 0 auto;
+  padding-left: 2.75rem;
+}
+
+.ritual-timeline::before {
+  content: '';
+  position: absolute;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  left: 0.85rem;
+  width: 1px;
+  background: linear-gradient(180deg, var(--sage) 0%, rgba(157, 184, 160, 0.2) 100%);
+}
+
+.ritual-node {
+  position: relative;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  padding: 1.75rem 2rem;
+  margin-bottom: 1.75rem;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1.5rem;
+  align-items: center;
+  transition: transform var(--transition), border-color var(--transition);
+}
+
+.ritual-node:hover {
+  transform: translateX(6px);
+  border-color: var(--sage);
+}
+
+.ritual-node::before {
+  content: '';
+  position: absolute;
+  left: -2.28rem;
+  top: 2.15rem;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: var(--bg-deep);
+  border: 2px solid var(--sage);
+  box-shadow: 0 0 12px rgba(157, 184, 160, 0.45);
+}
+
+.ritual-node__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.65rem;
+}
+
+.duration-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--sage-soft);
+  border: 1px solid var(--border-hairline);
+  color: var(--sage-bright);
+  font-family: var(--font-serif-en);
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+}
+
+.ritual-node__tag {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.ritual-node__title {
+  font-size: 1.35rem;
+  margin-bottom: 0.5rem;
+}
+
+.ritual-node__desc {
+  color: var(--text-secondary);
+  font-size: 0.94rem;
+}
+
+.ritual-node__side {
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.75rem;
+}
+
+.ritual-node__price {
+  font-family: var(--font-serif-en);
+  font-size: 1.45rem;
+  color: var(--sage-bright);
+  letter-spacing: 0.04em;
+}
+
+/* ==========================================================================
+   Sanctuary Suites Panoramic Cards
+   ========================================================================== */
+.panoramic-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.suite-panoramic {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-deep);
+}
+
+.suite-panoramic__media {
+  position: relative;
+  min-height: 320px;
+  overflow: hidden;
+}
+
+.suite-panoramic__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s ease;
+}
+
+.suite-panoramic:hover .suite-panoramic__media img {
+  transform: scale(1.04);
+}
+
+.suite-panoramic__body {
+  padding: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.suite-specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 1.15rem 0 1.5rem;
+}
+
+.spec-chip {
+  padding: 0.3rem 0.8rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background-color: rgba(11, 20, 16, 0.55);
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   Cards Grid (Reviews, Blog, Team, Oils)
+   ========================================================================== */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.75rem;
+}
+
+.cards-grid--2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--transition), border-color var(--transition);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-hairline);
+}
+
+.card__img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.card__body {
+  padding: 1.65rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card__meta {
+  font-size: 0.8rem;
+  color: var(--sage);
+  letter-spacing: 0.08em;
+  margin-bottom: 0.5rem;
+}
+
+.card__title {
+  font-size: 1.25rem;
+  margin-bottom: 0.65rem;
+}
+
+.card__text {
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+  margin-bottom: 1.25rem;
+  flex: 1;
+}
+
+.card__link {
+  color: var(--sage-bright);
+  font-size: 0.88rem;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.card__link:hover {
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   FAQ Accordion
+   ========================================================================== */
+.faq-list {
+  max-width: 860px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.faq-item {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.faq-item[open],
+.faq-item.is-open {
+  border-color: var(--border-hairline);
+}
+
+.faq-question {
+  width: 100%;
+  text-align: left;
+  padding: 1.35rem 1.65rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  font-family: var(--font-serif-tc);
+  font-size: 1.12rem;
+  color: var(--text-mist);
+}
+
+.faq-icon {
+  color: var(--sage);
+  font-size: 1.25rem;
+  transition: transform var(--transition);
+  flex-shrink: 0;
+}
+
+.faq-item.is-open .faq-icon {
+  transform: rotate(45deg);
+}
+
+.faq-answer {
+  padding: 0 1.65rem 1.4rem;
+  color: var(--text-secondary);
+  font-size: 0.94rem;
+  display: none;
+}
+
+.faq-item.is-open .faq-answer {
+  display: block;
+}
+
+/* ==========================================================================
+   Forms (Booking & Contact)
+   ========================================================================== */
+.form-panel {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  padding: 2.5rem;
+  box-shadow: var(--shadow-deep);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.35rem;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.form-field--full {
+  grid-column: 1 / -1;
+}
+
+.form-label {
+  font-size: 0.88rem;
+  color: var(--sage-bright);
+  letter-spacing: 0.04em;
+}
+
+.form-input,
+.form-select,
+.form-textarea {
+  background-color: var(--bg-deep);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-sm);
+  padding: 0.85rem 1rem;
+  color: var(--text-mist);
+  font-family: inherit;
+  font-size: 0.95rem;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+  outline: none;
+  border-color: var(--sage);
+  box-shadow: 0 0 0 3px rgba(157, 184, 160, 0.16);
+}
+
+.form-feedback {
+  margin-top: 1.25rem;
+  padding: 1.1rem 1.35rem;
+  border-radius: var(--radius-sm);
+  background-color: rgba(157, 184, 160, 0.14);
+  border: 1px solid var(--sage);
+  color: var(--text-mist);
+  display: none;
+}
+
+.form-feedback.is-visible {
+  display: block;
+}
+
+/* ==========================================================================
+   Zen Two-Column Quiet-Hours Footer
+   ========================================================================== */
+.site-footer {
+  background-color: #070d0a;
+  border-top: 1px solid var(--border-hairline);
+  padding: 4.5rem 0 2.5rem;
+}
+
+.footer-zen {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 4rem;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.footer-quiet-box {
+  margin-top: 1.4rem;
+  padding: 1.15rem 1.4rem;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  max-width: 440px;
+}
+
+.footer-quiet-box strong {
+  color: var(--sage-bright);
+  font-weight: 500;
+  display: block;
+  margin-bottom: 0.3rem;
+}
+
+.footer-links-cols {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+}
+
+.footer-col-title {
+  font-family: var(--font-serif-en);
+  font-size: 0.85rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--sage);
+  margin-bottom: 1rem;
+}
+
+.footer-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.footer-list a {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.footer-list a:hover {
+  color: var(--sage-bright);
+}
+
+.footer-bottom {
+  padding-top: 1.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+/* Floating Quiet Reservation Pill */
+.floating-reserve {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 900;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.back-to-top {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  color: var(--sage-bright);
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition), transform var(--transition);
+}
+
+.back-to-top.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.back-to-top:hover {
+  transform: translateY(-3px);
+  border-color: var(--sage);
+}
+
+/* Utilities */
+.mt-1 { margin-top: 0.75rem; }
+.mt-2 { margin-top: 1.5rem; }
+.mt-3 { margin-top: 2.5rem; }
+.text-sage { color: var(--sage-bright); }
+.prose-article { max-width: 780px; margin: 0 auto; }
+.prose-article p { color: var(--text-secondary); margin-bottom: 1.35rem; line-height: 1.9; }
+.prose-article h2 { font-size: 1.65rem; margin: 2.4rem 0 0.9rem; color: var(--text-mist); }
+.quote-block {
+  border-left: 2px solid var(--sage);
+  padding: 1rem 1.5rem;
+  background-color: var(--bg-surface);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  margin: 1.75rem 0;
+  font-family: var(--font-serif-tc);
+  color: var(--text-mist);
+}

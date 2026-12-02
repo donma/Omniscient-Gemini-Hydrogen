@@ -1,0 +1,70 @@
+/* ==========================================================================
+   T013 Beauty Studio — Responsive Rules
+   ========================================================================== */
+
+@media (max-width: 1180px) {
+  .nav-desktop {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 980px) {
+  .split-grid,
+  .split-grid--wide-right,
+  .page-banner__grid,
+  .journey-card,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .treatment-grid,
+  .grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .page-banner__arch {
+    margin-left: 0;
+  }
+
+  .hero-visual__note {
+    left: 1rem;
+    bottom: 1rem;
+  }
+}
+
+@media (max-width: 680px) {
+  .section {
+    padding: 4rem 0;
+  }
+
+  .hero-split {
+    padding: 3rem 0 4rem;
+  }
+
+  .hero-metrics,
+  .treatment-grid,
+  .grid-2,
+  .grid-3,
+  .form-grid,
+  .journey-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .journey-card__body,
+  .form-card {
+    padding: 1.5rem;
+  }
+
+  .process-step {
+    grid-template-columns: 1fr;
+  }
+
+  .nav-booking-pill {
+    padding: 0.5rem 0.95rem;
+    font-size: 0.8125rem;
+  }
+}

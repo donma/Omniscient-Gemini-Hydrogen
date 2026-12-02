@@ -1,0 +1,27 @@
+{
+  "id": "template-016",
+  "name": "Flower Wedding",
+  "industryCategory": "創意設計",
+  "industry": ["婚禮花藝", "客製新娘捧花", "莊園婚禮佈置"],
+  "colors": ["米白紙感", "鼠尾草綠", "乾燥玫瑰", "深espresso墨色"],
+  "backgroundMode": "light",
+  "features": [
+    "Masonry 作品瀑布流",
+    "分級花藝方案表",
+    "檔期洽詢表單",
+    "右側行動版抽屜",
+    "作品與文章分類篩選",
+    "FAQ 手風琴",
+    "LocalBusiness Schema",
+    "Article Schema",
+    "強 SEO",
+    "圖片豐富"
+  ],
+  "layout": ["Masonry 作品牆", "詩意襯線花藝畫布", "米白紙感雜誌編排"],
+  "pages": 12,
+  "hasZip": false,
+  "hasPrompt": true,
+  "hasPreview": true,
+  "imageRich": true,
+  "status": "candidate"
+}

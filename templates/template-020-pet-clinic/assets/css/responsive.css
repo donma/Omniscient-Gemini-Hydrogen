@@ -1,0 +1,77 @@
+/* ==========================================================================
+   T020 Pet Clinic — Responsive Breakpoints
+   ========================================================================== */
+
+@media (max-width: 1240px) {
+  .desktop-nav {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 1024px) {
+  .split-hero__grid,
+  .page-hero__grid,
+  .split-feature,
+  .split-panel {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .hero-float-card {
+    left: 16px;
+    bottom: 16px;
+  }
+
+  .grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .grid-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .section {
+    padding: 60px 0;
+  }
+
+  .nav-shell {
+    padding: 8px 12px;
+  }
+
+  .triage-pill {
+    display: none;
+  }
+
+  .hero-metrics {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .split-feature__list,
+  .grid-2,
+  .grid-3,
+  .grid-4,
+  .form-grid,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cta-banner {
+    padding: 32px 24px;
+  }
+
+  .section-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

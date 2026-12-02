@@ -1,0 +1,131 @@
+/* ==========================================================================
+   Template 015: Brunch Cafe - Responsive Rules
+   ========================================================================== */
+
+@media (max-width: 1120px) {
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  .sub-nav {
+    display: none;
+  }
+
+  .masthead-meta-left {
+    display: none;
+  }
+
+  .hero-newspaper-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .hero-inset-card {
+    bottom: -16px;
+    left: 16px;
+    width: 170px;
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .newspaper-menu-grid,
+  .editorial-spread,
+  .editorial-spread.is-reversed,
+  .editorial-grid-3,
+  .editorial-grid-2,
+  .process-timeline,
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .editorial-spread.is-reversed .spread-media {
+    order: 0;
+  }
+
+  .section-header-editorial {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .section-header-note {
+    text-align: left;
+  }
+
+  .article-prose {
+    padding: 28px 24px;
+  }
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding: 0 18px;
+  }
+
+  .masthead-grid {
+    grid-template-columns: auto 1fr auto;
+  }
+
+  .brand-logo-en {
+    font-size: 1.35rem;
+    letter-spacing: 0.08em;
+  }
+
+  .brand-logo-zh {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+  }
+
+  .masthead-cta-link {
+    padding: 6px 10px;
+    font-size: 0.78rem;
+  }
+
+  .hero-masthead {
+    padding: 32px 0 48px;
+  }
+
+  .hero-morning-notes {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .hero-inset-card {
+    position: static;
+    width: 100%;
+    margin-top: 14px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .hero-inset-card img {
+    width: 72px;
+    height: 72px;
+    margin-bottom: 0;
+  }
+
+  .hero-photo-frame {
+    box-shadow: 6px 6px 0 var(--bg-warm), 6px 6px 0 1.5px var(--border-dark);
+  }
+
+  .section {
+    padding: 52px 0;
+  }
+
+  .menu-column-box,
+  .form-card {
+    padding: 22px 18px;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-postmark-wrap {
+    flex-direction: column;
+  }
+}

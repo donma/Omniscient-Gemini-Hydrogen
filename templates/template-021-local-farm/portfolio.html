@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>節氣農誌｜山霧谷小農 SHANWU VALLEY FARM</title>
+  <meta name="description" content="依春夏秋冬四季時間軸記錄山霧谷小農的田間農事、採茶作業、土壤養護與產地餐桌紀錄。" />
+  <meta property="og:title" content="節氣農誌｜山霧谷小農" />
+  <meta property="og:description" content="從春分修枝到冬至採薑，透明記錄每一塊田區的自然農法足跡。" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1574943320219-553eb213f72d?auto=format&fit=crop&w=1200&q=80" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/responsive.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <div class="nav-left-group">
+        <button class="hamburger-btn" id="hamburgerBtn" aria-label="開啟左側導覽選單" aria-expanded="false" aria-controls="mobileDrawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <a href="index.html" class="brand-mark">
+          <span class="brand-zh">山霧谷小農</span>
+          <span class="brand-en">Shanwu Valley Farm</span>
+        </a>
+      </div>
+      <nav class="primary-nav" aria-label="主要導覽">
+        <a href="index.html">首頁</a>
+        <a href="about.html">土地故事</a>
+        <a href="services.html">農產體驗</a>
+        <a href="service-detail.html">體驗詳情</a>
+        <a href="portfolio.html" class="active">節氣農誌</a>
+        <a href="reviews.html">夥伴好評</a>
+        <a href="faq.html">常見問題</a>
+        <a href="booking.html">預約產地行</a>
+        <a href="process.html">耕作流程</a>
+        <a href="blog.html">風土專欄</a>
+        <a href="contact.html">聯絡我們</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="drawer-header">
+      <span class="brand-zh">山霧谷小農</span>
+      <button class="drawer-close" id="drawerCloseBtn" aria-label="關閉選單">&times;</button>
+    </div>
+    <nav class="drawer-nav">
+      <a href="index.html">首頁</a>
+      <a href="about.html">土地故事</a>
+      <a href="services.html">農產體驗</a>
+      <a href="service-detail.html">體驗詳情</a>
+      <a href="portfolio.html" class="active">節氣農誌</a>
+      <a href="reviews.html">夥伴好評</a>
+      <a href="faq.html">常見問題</a>
+      <a href="booking.html">預約產地行</a>
+      <a href="process.html">耕作流程</a>
+      <a href="blog.html">風土專欄</a>
+      <a href="contact.html">聯絡我們</a>
+    </nav>
+  </aside>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="breadcrumb">首頁 / 節氣農誌</div>
+        <h1>二十四節氣農誌與田間時間軸</h1>
+        <p>記錄土地在不同節氣的呼吸與收成。點擊下方季節標籤，可篩選對應的耕作與採收紀錄。</p>
+      </div>
+    </section>
+
+    <section class="section-pad">
+      <div class="container">
+        <div class="filter-bar" role="group" aria-label="節氣分類篩選">
+          <button class="filter-btn active" data-filter="all">全部季節</button>
+          <button class="filter-btn" data-filter="spring">春・茶與嫩芽</button>
+          <button class="filter-btn" data-filter="summer">夏・蜜香與瓜果</button>
+          <button class="filter-btn" data-filter="autumn">秋・稻浪與洛神</button>
+          <button class="filter-btn" data-filter="winter">冬・根莖與養土</button>
+        </div>
+
+        <div class="timeline-list">
+          <article class="timeline-item" data-category="spring">
+            <img src="https://images.unsplash.com/photo-1574943320219-553eb213f72d?auto=format&fit=crop&w=1200&q=80" alt="穀雨清晨雲霧中的山霧谷春茶園" />
+            <div>
+              <span class="timeline-date">穀雨 · 2026.04.20 · A1 老欉茶區</span>
+              <h2>春茶手採一心二葉與室內萎凋</h2>
+              <p>連續三日晴朗後，茶芽累積足量胺基酸，上午九點露水散去後展開人工手採，製成今年第一批清香烏龍。</p>
+            </div>
+          </article>
+
+          <article class="timeline-item" data-category="summer">
+            <img src="https://images.unsplash.com/photo-1595855759920-86582396756a?auto=format&fit=crop&w=1200&q=80" alt="夏季日照充足的友善有機蔬菜畦面" />
+            <div>
+              <span class="timeline-date">小暑 · 2026.07.07 · B2 菜園</span>
+              <h2>小綠葉蟬著蜒與夏菜早採作業</h2>
+              <p>夏季高溫期改為清晨五點至八點採收葉菜，確保菜葉挺拔清脆，並同步記錄茶樹著蜒密度。</p>
+            </div>
+          </article>
+
+          <article class="timeline-item" data-category="autumn">
+            <img src="https://images.unsplash.com/photo-1471193945509-9ad0617afabf?auto=format&fit=crop&w=1200&q=80" alt="秋季豐收裝入竹籃的多樣根莖與果實" />
+            <div>
+              <span class="timeline-date">秋分 · 2026.09.23 · C1 坡地</span>
+              <h2>秋季洛神花與有機南瓜採收共食日</h2>
+              <p>完成 120 公斤洛神花萼去籽日曬，並與 14 位訂戶夥伴在穀倉前舉辦秋分產地餐桌。</p>
+            </div>
+          </article>
+
+          <article class="timeline-item" data-category="winter">
+            <img src="https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?auto=format&fit=crop&w=1200&q=80" alt="冬季休耕期間灑下綠肥與整理肥沃黑土" />
+            <div>
+              <span class="timeline-date">大雪 · 2026.12.07 · 全區休耕輪作</span>
+              <h2>冬薑開挖與豆科綠肥播種</h2>
+              <p>將埋藏十個月的竹薑起土清洗，並於空出的菜畦撒下羽扇豆與油菜花種子，準備來年春天翻犁養地。</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3 class="footer-title">山霧谷小農 SHANWU VALLEY</h3>
+          <p class="footer-text">花蓮縣瑞穗鄉舞鶴村山霧路 88 號<br />電話：03-887-4210</p>
+        </div>
+        <div>
+          <h4 class="footer-title">探索農莊</h4>
+          <ul class="footer-links">
+            <li><a href="about.html">土地故事</a></li>
+            <li><a href="services.html">農產體驗</a></li>
+            <li><a href="portfolio.html">節氣農誌</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-title">訪客與合作</h4>
+          <ul class="footer-links">
+            <li><a href="faq.html">常見問題</a></li>
+            <li><a href="booking.html">預約產地行</a></li>
+            <li><a href="contact.html">聯絡我們</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="valley-coord-card">
+            <div class="coord-readout">座標：23°27'56"N · 121°21'04"E<br />舞鶴台地海拔 320 公尺</div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 山霧谷小農 SHANWU VALLEY FARM.</span>
+        <span>本網站圖片僅作設計示意，正式上線前請替換為授權實景攝影。</span>
+      </div>
+    </div>
+  </footer>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

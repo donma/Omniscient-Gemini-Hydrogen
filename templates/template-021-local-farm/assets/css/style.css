@@ -1,0 +1,968 @@
+/* ==========================================================================
+   Template 021: Local Farm (山霧谷小農 SHANWU VALLEY FARM)
+   Design System: Earthy Linen & Valley Green Storytelling Long-Scroll
+   ========================================================================== */
+
+:root {
+  --bg-linen: #f5f2eb;
+  --bg-sand: #e6e2d6;
+  --bg-paper: #faf8f3;
+  --moss: #3d5a3c;
+  --moss-dark: #283d27;
+  --moss-soft: rgba(61, 90, 60, 0.1);
+  --soil: #8c5a3c;
+  --soil-dark: #6b432b;
+  --ink: #23261f;
+  --ink-muted: #4b5044;
+  --border-earth: rgba(35, 38, 31, 0.14);
+  --border-strong: rgba(35, 38, 31, 0.28);
+
+  --font-serif: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
+  --font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+
+  --max-w: 1240px;
+  --narrow-w: 880px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
+  --transition: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-linen);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  line-height: 1.78;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  background-image: radial-gradient(rgba(35, 38, 31, 0.03) 1px, transparent 0);
+  background-size: 28px 28px;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--transition), background-color var(--transition), border-color var(--transition);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--moss);
+  outline-offset: 2px;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.32;
+  margin: 0 0 0.75rem;
+}
+
+p {
+  margin: 0 0 1.15rem;
+  color: var(--ink-muted);
+}
+
+.container {
+  width: 100%;
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.container-narrow {
+  width: 100%;
+  max-width: var(--narrow-w);
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- Header & Earthy Minimal Nav ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: rgba(245, 242, 235, 0.96);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-earth);
+}
+
+.chapter-strip {
+  background-color: var(--moss);
+  color: #f5f2eb;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  border-bottom: 1px solid rgba(245, 242, 235, 0.16);
+}
+
+.chapter-strip-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.42rem 0;
+}
+
+.chapter-strip-coords {
+  font-family: var(--font-serif);
+  color: #e6e2d6;
+  white-space: nowrap;
+}
+
+.chapter-anchors {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.chapter-anchors a {
+  color: #f5f2eb;
+  font-weight: 500;
+  border-bottom: 1px solid transparent;
+  padding-bottom: 1px;
+}
+
+.chapter-anchors a:hover {
+  color: #ffffff;
+  border-bottom-color: #e6e2d6;
+}
+
+.nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  min-height: 74px;
+}
+
+.nav-left-group {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.hamburger-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  background: var(--bg-paper);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+  cursor: pointer;
+  padding: 0;
+}
+
+.hamburger-btn:hover {
+  background: var(--moss);
+  color: #f5f2eb;
+  border-color: var(--moss);
+}
+
+.brand-mark {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.brand-zh {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+}
+
+.brand-en {
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--soil);
+  font-weight: 600;
+}
+
+.primary-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.primary-nav a {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--ink);
+  padding: 0.42rem 0.65rem;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+}
+
+.primary-nav a:hover {
+  background-color: var(--bg-sand);
+  color: var(--moss-dark);
+}
+
+.primary-nav a.active {
+  background-color: var(--moss);
+  color: #f5f2eb;
+  font-weight: 600;
+}
+
+/* ---------- Mobile Left Drawer ---------- */
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(35, 38, 31, 0.45);
+  z-index: 199;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--transition), visibility var(--transition);
+}
+
+.drawer-backdrop.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.mobile-drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: min(320px, 86vw);
+  background-color: var(--bg-linen);
+  border-right: 1px solid var(--border-strong);
+  z-index: 200;
+  transform: translateX(-100%);
+  transition: transform var(--transition);
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+  overflow-y: auto;
+}
+
+.mobile-drawer.open {
+  transform: translateX(0);
+}
+
+.drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--border-earth);
+}
+
+.drawer-close {
+  width: 38px;
+  height: 38px;
+  background: var(--bg-sand);
+  border: 1px solid var(--border-earth);
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+
+.drawer-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.drawer-nav a {
+  padding: 0.68rem 0.9rem;
+  border-radius: var(--radius-sm);
+  font-weight: 500;
+  color: var(--ink);
+  border-left: 3px solid transparent;
+}
+
+.drawer-nav a:hover {
+  background-color: var(--bg-sand);
+}
+
+.drawer-nav a.active {
+  background-color: var(--moss);
+  color: #f5f2eb;
+  border-left-color: var(--soil);
+}
+
+.drawer-footer-note {
+  margin-top: auto;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-earth);
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.75rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all var(--transition);
+}
+
+.btn-moss {
+  background-color: var(--moss);
+  color: #f5f2eb;
+  border-color: var(--moss);
+}
+
+.btn-moss:hover {
+  background-color: var(--moss-dark);
+  border-color: var(--moss-dark);
+  color: #ffffff;
+}
+
+.btn-soil {
+  background-color: var(--soil);
+  color: #f5f2eb;
+  border-color: var(--soil);
+}
+
+.btn-soil:hover {
+  background-color: var(--soil-dark);
+  border-color: var(--soil-dark);
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--ink);
+  border-color: var(--border-strong);
+}
+
+.btn-outline:hover {
+  background-color: var(--bg-sand);
+  border-color: var(--ink);
+}
+
+/* ---------- Horizon Valley Story Scroll Opener Hero ---------- */
+.valley-hero {
+  position: relative;
+  padding: 3.5rem 0 4.5rem;
+  background: linear-gradient(180deg, var(--bg-sand) 0%, var(--bg-linen) 100%);
+  border-bottom: 1px solid var(--border-earth);
+}
+
+.hero-story-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 1.25fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.82rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--soil);
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.hero-eyebrow::before {
+  content: "";
+  width: 28px;
+  height: 1px;
+  background-color: var(--soil);
+}
+
+.hero-title {
+  font-size: clamp(2.2rem, 4.2vw, 3.35rem);
+  line-height: 1.22;
+  margin-bottom: 1.25rem;
+  letter-spacing: 0.02em;
+}
+
+.hero-lead {
+  font-size: 1.08rem;
+  color: var(--ink-muted);
+  margin-bottom: 2rem;
+  max-width: 52ch;
+}
+
+.hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 2.25rem;
+}
+
+.hero-elevation-bar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-earth);
+}
+
+.elevation-stat strong {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  color: var(--moss-dark);
+}
+
+.elevation-stat span {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.hero-visual-frame {
+  position: relative;
+}
+
+.hero-horizon-img {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 22px 48px rgba(35, 38, 31, 0.12);
+}
+
+.hero-horizon-img img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.hero-inset-card {
+  position: absolute;
+  bottom: -1.5rem;
+  left: -1.5rem;
+  width: 230px;
+  background-color: var(--bg-paper);
+  padding: 0.65rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 14px 30px rgba(35, 38, 31, 0.14);
+}
+
+.hero-inset-card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 2px;
+  margin-bottom: 0.5rem;
+}
+
+.hero-inset-caption {
+  font-size: 0.78rem;
+  color: var(--ink);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* ---------- Storytelling Chapter Rhythm ---------- */
+.chapter-section {
+  padding: 5.5rem 0;
+  border-bottom: 1px solid var(--border-earth);
+}
+
+.chapter-section.bg-sand {
+  background-color: var(--bg-sand);
+}
+
+.chapter-header {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 2.5rem;
+  align-items: start;
+  margin-bottom: 3rem;
+}
+
+.chapter-badge {
+  display: inline-block;
+  font-family: var(--font-serif);
+  font-size: 0.88rem;
+  letter-spacing: 0.18em;
+  color: var(--moss);
+  font-weight: 700;
+  border-bottom: 2px solid var(--soil);
+  padding-bottom: 0.35rem;
+}
+
+.chapter-sub {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.chapter-title {
+  font-size: clamp(1.75rem, 3vw, 2.45rem);
+  margin-bottom: 0.85rem;
+}
+
+.chapter-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.chapter-split.reverse .chapter-media {
+  order: -1;
+}
+
+.chapter-media img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-earth);
+}
+
+.media-caption {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  margin-top: 0.6rem;
+  font-style: italic;
+}
+
+.soil-notes-list {
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0 0;
+  display: grid;
+  gap: 1rem;
+}
+
+.soil-notes-list li {
+  background-color: var(--bg-paper);
+  border-left: 3px solid var(--moss);
+  padding: 1rem 1.25rem;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.soil-notes-list strong {
+  display: block;
+  color: var(--ink);
+  margin-bottom: 0.2rem;
+}
+
+/* ---------- Seasonal Grid (Chapter 02) ---------- */
+.season-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+
+.season-card {
+  background-color: var(--bg-paper);
+  border: 1px solid var(--border-earth);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.season-term {
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  color: var(--soil);
+  font-weight: 700;
+}
+
+.season-card h3 {
+  font-size: 1.25rem;
+  margin-bottom: 0.25rem;
+}
+
+/* ---------- Chronological Harvest Journal Timeline (Chapter 03) ---------- */
+.timeline-list {
+  position: relative;
+  padding-left: 2.25rem;
+  border-left: 2px solid var(--moss);
+  display: grid;
+  gap: 2.5rem;
+}
+
+.timeline-item {
+  position: relative;
+  background-color: var(--bg-paper);
+  border: 1px solid var(--border-earth);
+  border-radius: var(--radius-md);
+  padding: 1.75rem;
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 1.75rem;
+  align-items: center;
+}
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -2.75rem;
+  top: 2rem;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background-color: var(--soil);
+  border: 3px solid var(--bg-linen);
+}
+
+.timeline-item img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+}
+
+.timeline-date {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--moss);
+  background-color: var(--moss-soft);
+  padding: 0.2rem 0.65rem;
+  border-radius: var(--radius-sm);
+  margin-bottom: 0.65rem;
+}
+
+/* ---------- Generic Cards, Grids & Subpage Hero ---------- */
+.page-hero {
+  padding: 4rem 0 3.25rem;
+  background-color: var(--bg-sand);
+  border-bottom: 1px solid var(--border-earth);
+}
+
+.page-hero .breadcrumb {
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+  margin-bottom: 0.85rem;
+}
+
+.page-hero h1 {
+  font-size: clamp(2rem, 3.6vw, 2.85rem);
+  margin-bottom: 0.85rem;
+}
+
+.page-hero p {
+  max-width: 60ch;
+  font-size: 1.05rem;
+  margin-bottom: 0;
+}
+
+.section-pad {
+  padding: 4.5rem 0;
+}
+
+.card-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.card-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+}
+
+.earth-card {
+  background-color: var(--bg-paper);
+  border: 1px solid var(--border-earth);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.earth-card img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.earth-card-body {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.tag-pill {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--soil);
+  letter-spacing: 0.08em;
+  margin-bottom: 0.5rem;
+}
+
+/* ---------- Filter Tabs ---------- */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 2.25rem;
+}
+
+.filter-btn {
+  padding: 0.5rem 1.15rem;
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-paper);
+  color: var(--ink);
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+  background-color: var(--moss);
+  color: #f5f2eb;
+  border-color: var(--moss);
+}
+
+/* ---------- FAQ Accordion ---------- */
+.faq-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.faq-item {
+  background-color: var(--bg-paper);
+  border: 1px solid var(--border-earth);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.faq-question {
+  width: 100%;
+  text-align: left;
+  padding: 1.25rem 1.5rem;
+  background: transparent;
+  border: 0;
+  font-family: var(--font-serif);
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  cursor: pointer;
+}
+
+.faq-icon {
+  font-size: 1.25rem;
+  color: var(--moss);
+  flex-shrink: 0;
+}
+
+.faq-answer {
+  padding: 0 1.5rem 1.35rem;
+  color: var(--ink-muted);
+  display: none;
+  border-top: 1px solid var(--border-earth);
+  padding-top: 1rem;
+}
+
+.faq-item.open .faq-answer {
+  display: block;
+}
+
+/* ---------- Forms ---------- */
+.earth-form {
+  background-color: var(--bg-paper);
+  border: 1px solid var(--border-earth);
+  border-radius: var(--radius-md);
+  padding: 2.25rem;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-bottom: 1.15rem;
+}
+
+.form-group.full {
+  grid-column: 1 / -1;
+}
+
+.form-group label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 0.78rem 0.95rem;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  color: var(--ink);
+  background-color: #ffffff;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+}
+
+.form-feedback {
+  display: none;
+  margin-top: 1.25rem;
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--moss-soft);
+  border: 1px solid var(--moss);
+  color: var(--moss-dark);
+  font-weight: 600;
+}
+
+.form-feedback.visible {
+  display: block;
+}
+
+/* ---------- Map Container ---------- */
+.map-container {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-sand);
+}
+
+.map-container iframe {
+  display: block;
+  width: 100%;
+  height: 360px;
+  border: 0;
+}
+
+/* ---------- Handcrafted Valley Map Coordinates Footer ---------- */
+.site-footer {
+  background-color: #23261f;
+  color: #e6e2d6;
+  padding: 4.5rem 0 2.5rem;
+  border-top: 4px solid var(--moss);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr 1fr 1.15fr;
+  gap: 2.5rem;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid rgba(230, 226, 214, 0.16);
+}
+
+.footer-title {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  color: #f5f2eb;
+  margin-bottom: 1rem;
+}
+
+.footer-text {
+  color: #d0cbbd;
+  font-size: 0.92rem;
+}
+
+.footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.footer-links a {
+  color: #e6e2d6;
+  font-size: 0.9rem;
+}
+
+.footer-links a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.valley-coord-card {
+  background-color: #2d3128;
+  border: 1px solid rgba(230, 226, 214, 0.22);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+}
+
+.valley-coord-card svg {
+  width: 100%;
+  height: auto;
+  margin-bottom: 0.75rem;
+}
+
+.coord-readout {
+  font-family: var(--font-serif);
+  font-size: 0.86rem;
+  color: #f5f2eb;
+  letter-spacing: 0.06em;
+}
+
+.footer-bottom {
+  padding-top: 1.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.84rem;
+  color: #bfb9aa;
+}

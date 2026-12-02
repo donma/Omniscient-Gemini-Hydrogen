@@ -1,0 +1,27 @@
+{
+  "id": "template-006",
+  "name": "AI SaaS",
+  "industryCategory": "科技商務",
+  "industry": ["AI SaaS", "企業自動化平台", "開發者工具"],
+  "colors": ["深空黑", "電光靛紫", "賽博青"],
+  "backgroundMode": "dark",
+  "features": [
+    "互動式 Prompt 預覽台",
+    "Bento Grid 模組化方塊",
+    "懸浮膠囊導覽列",
+    "月繳/年繳價格切換",
+    "案例產業篩選",
+    "FAQ 手風琴",
+    "Demo 預約表單假送出",
+    "電子報訂閱區塊",
+    "Organization 與 Article Schema",
+    "圖片豐富"
+  ],
+  "layout": ["Bento Grid 現代資訊版", "Centered Glow Hero", "Modern SaaS Footer"],
+  "pages": 12,
+  "hasZip": false,
+  "hasPrompt": true,
+  "hasPreview": true,
+  "imageRich": true,
+  "status": "candidate"
+}

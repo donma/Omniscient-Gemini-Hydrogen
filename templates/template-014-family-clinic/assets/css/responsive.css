@@ -1,0 +1,124 @@
+/* ==========================================================================
+   T014 Family Clinic — Responsive Styles
+   ========================================================================== */
+
+@media (max-width: 1180px) {
+  .main-nav {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 1024px) {
+  .hero-clinic__grid,
+  .page-banner__grid,
+  .split-block,
+  .article-layout {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .split-block--reverse .split-block__media {
+    order: 0;
+  }
+
+  .dept-grid,
+  .grid-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .triage-grid,
+  .grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .cta-band {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 36px 28px;
+  }
+}
+
+@media (max-width: 768px) {
+  .utility-bar__badges {
+    display: none;
+  }
+
+  .utility-bar__inner {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .section {
+    padding: 54px 0;
+  }
+
+  .hero-clinic {
+    padding: 36px 0 48px;
+  }
+
+  .hero-trust-row {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .hours-floating-card {
+    margin: -24px 10px 0;
+    padding: 16px;
+  }
+
+  .hours-mini-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dept-grid,
+  .grid-2,
+  .grid-3,
+  .grid-4,
+  .triage-grid,
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .process-step {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .article-content,
+  .form-card {
+    padding: 24px 20px;
+  }
+
+  .hours-matrix {
+    font-size: 0.76rem;
+  }
+
+  .hours-matrix th,
+  .hours-matrix td {
+    padding: 6px 3px;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .btn {
+    width: 100%;
+  }
+
+  .hero-clinic__actions,
+  .cta-band__actions {
+    width: 100%;
+  }
+}

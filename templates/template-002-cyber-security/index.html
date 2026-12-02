@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AEGIS CORE 曜盾資安｜企業級 24/7 SOC 戰情監控與零信任防禦</title>
+  <meta name="description" content="AEGIS CORE 曜盾資安提供 24/7 SOC 託管偵測回應（MDR）、零信任架構導入、紅隊演練與 ISO 27001 / 金管會合規顧問服務，平均 1.8 分鐘偵測威脅並完成自動化隔離。" />
+  <meta property="og:title" content="AEGIS CORE 曜盾資安｜企業級 24/7 SOC 戰情監控與零信任防禦" />
+  <meta property="og:description" content="深藍黑科技網格 × 即時威脅遙測儀表板，為金融、半導體與雲端原生企業打造可稽核的主動防禦體系。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="zh_TW" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1200&q=80" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/responsive.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "AEGIS CORE 曜盾資安戰情中心",
+    "url": "https://aegiscore.tw",
+    "logo": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1200&q=80",
+    "description": "專注於 24/7 SOC 託管監控、零信任網路架構、紅隊滲透測試與 ISO 27001 合規治理之企業資安服務商。",
+    "telephone": "+886-2-8758-4409",
+    "email": "soc@aegiscore.tw",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "南港區經貿二路 188 號 16 樓",
+      "addressLocality": "台北市",
+      "addressCountry": "TW"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-group">
+        <a href="index.html" class="brand-logo" aria-label="AEGIS CORE 曜盾資安首頁">
+          <span class="brand-mark">A7</span>
+          <span class="brand-text">
+            <span class="brand-name">AEGIS CORE</span>
+            <span class="brand-sub">曜盾資安戰情中心</span>
+          </span>
+        </a>
+        <div class="soc-status-badge" aria-label="SOC 即時狀態">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>SOC // ONLINE · 0 CRITICAL</span>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="主導覽列">
+        <ul class="nav-links">
+          <li><a href="index.html" class="active">首頁</a></li>
+          <li><a href="about.html">關於我們</a></li>
+          <li><a href="services.html">防禦矩陣</a></li>
+          <li><a href="service-detail.html">方案詳情</a></li>
+          <li><a href="portfolio.html">情資案例</a></li>
+          <li><a href="reviews.html">企業見證</a></li>
+          <li><a href="process.html">導入流程</a></li>
+          <li><a href="blog.html">威脅情資誌</a></li>
+          <li><a href="faq.html">常見問題</a></li>
+          <li><a href="contact.html">聯絡我們</a></li>
+        </ul>
+        <a href="booking.html" class="nav-cta">預約資安健檢</a>
+      </nav>
+
+      <button type="button" class="menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="mobile-drawer">
+        <span>MENU</span>
+        <span aria-hidden="true">☰</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-drawer-backdrop" data-drawer-backdrop></div>
+  <aside id="mobile-drawer" class="mobile-drawer" data-mobile-drawer aria-label="行動版導覽抽屜">
+    <div class="drawer-header">
+      <span class="mono text-cyan">AEGIS CORE // NAV</span>
+      <button type="button" class="drawer-close" data-drawer-close>CLOSE ✕</button>
+    </div>
+    <nav class="drawer-links" aria-label="行動版選單">
+      <a href="index.html" class="active"><span>首頁</span><span class="mono">01</span></a>
+      <a href="about.html"><span>關於我們</span><span class="mono">02</span></a>
+      <a href="services.html"><span>防禦矩陣</span><span class="mono">03</span></a>
+      <a href="service-detail.html"><span>方案詳情</span><span class="mono">04</span></a>
+      <a href="portfolio.html"><span>情資案例</span><span class="mono">05</span></a>
+      <a href="reviews.html"><span>企業見證</span><span class="mono">06</span></a>
+      <a href="process.html"><span>導入流程</span><span class="mono">07</span></a>
+      <a href="blog.html"><span>威脅情資誌</span><span class="mono">08</span></a>
+      <a href="faq.html"><span>常見問題</span><span class="mono">09</span></a>
+      <a href="contact.html"><span>聯絡我們</span><span class="mono">10</span></a>
+      <a href="booking.html"><span>預約資安健檢</span><span class="mono">CTA</span></a>
+    </nav>
+    <div class="drawer-footer">
+      <div class="soc-status-badge"><span class="pulse-dot"></span><span>CSIRT 24/7 待命中</span></div>
+      <p>緊急事件專線：<span class="mono text-cyan">(02) 8758-4409</span></p>
+      <p>加密通報：<span class="mono">soc@aegiscore.tw</span></p>
+    </div>
+  </aside>
+
+  <main>
+    <!-- Split Threat Telemetry HUD Hero -->
+    <section class="hero-hud">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">ZERO-TRUST TELEMETRY // TLP:GREEN</span>
+          <h1 class="hero-title">把每一次未知入侵，<br />阻斷在橫向移動之前。</h1>
+          <p class="hero-lead">
+            AEGIS CORE 曜盾資安結合 24/7 在地 SOC 戰情分析師與自動化 SOAR 劇本，為金融機構、高科技製造與 SaaS 平台提供平均 1.8 分鐘偵測、11 分鐘完成隔離的主動式聯防架構。
+          </p>
+          <div class="hero-actions">
+            <a href="booking.html" class="btn btn-primary">申請免費資安暴露面健檢</a>
+            <a href="service-detail.html" class="btn btn-secondary">檢視 SOC 戰情展示方案</a>
+          </div>
+          <div class="hero-compliance-strip" aria-label="合規認證標準">
+            <span class="cert-pill"><strong>ISO/IEC 27001</strong> 認證戰情中心</span>
+            <span class="cert-pill"><strong>SOC 2 Type II</strong> 連續稽核</span>
+            <span class="cert-pill"><strong>NIST CSF 2.0</strong> 對齊架構</span>
+          </div>
+        </div>
+
+        <aside class="hud-panel" aria-label="即時威脅遙測儀表板">
+          <div class="hud-topbar">
+            <span>SOC-NODE // TPE-01 TELEMETRY</span>
+            <span class="text-emerald">● LIVE STREAM</span>
+          </div>
+          <div class="hud-visual">
+            <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1200&q=80" alt="曜盾資安戰情中心網路封包即時監控視覺" />
+            <div class="hud-visual-overlay">
+              <span class="mono text-cyan" style="font-size:0.78rem;">ACTIVE MITRE ATT&amp;CK COVERAGE: 96.4%</span>
+              <strong style="font-size:1.05rem;">全網端點與雲端工作負載即時遙測</strong>
+            </div>
+          </div>
+          <div class="hud-kpis">
+            <div class="hud-kpi">
+              <div class="hud-kpi-label">MTTD 平均偵測</div>
+              <div class="hud-kpi-value">1.8m</div>
+            </div>
+            <div class="hud-kpi">
+              <div class="hud-kpi-label">MTTR 平均隔離</div>
+              <div class="hud-kpi-value text-emerald">11.0m</div>
+            </div>
+            <div class="hud-kpi">
+              <div class="hud-kpi-label">今日攔截異常</div>
+              <div class="hud-kpi-value" data-telemetry-blocked>14,829</div>
+            </div>
+          </div>
+          <div class="hud-stream">
+            <div class="stream-row">
+              <span>[04:02:19] EDR-AGENT // 阻斷異常 PowerShell 編碼指令</span>
+              <span class="stream-tag-ok">CONTAINED</span>
+            </div>
+            <div class="stream-row">
+              <span>[04:03:04] IAM-ZTNA // 驗證跨區 MFA 憑證異常登入</span>
+              <span class="stream-tag-warn">REVOKED</span>
+            </div>
+            <div class="stream-row">
+              <span>[04:04:41] NDR-CORE // 偵測異常 SMB 掃描行為自動封鎖</span>
+              <span class="stream-tag-ok">BLOCKED</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Tabular Defense Matrix Cards -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">DEFENSE MATRIX // 01</span>
+          <h2 class="section-title">模組化企業防禦矩陣，精準對齊風險指標</h2>
+          <p class="section-desc">每一項防禦服務皆附帶明確 SLA 回應時間、MITRE ATT&amp;CK 涵蓋範圍與可稽核報表，協助資安長快速向董事會與主管機關交付成果。</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="matrix-card">
+            <div class="matrix-card-media">
+              <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80" alt="企業機房伺服器與 24/7 MDR 監控中心" loading="lazy" />
+            </div>
+            <div class="matrix-card-head">
+              <span class="matrix-code">MOD-01 // MDR-SOC</span>
+              <span class="matrix-status">SLA 15m</span>
+            </div>
+            <div class="matrix-card-body">
+              <h3>24/7 託管偵測與回應 (MDR)</h3>
+              <p>整合端點 EDR、網路 NDR 與雲端稽核日誌，由資深分析師全天候進行威脅獵捕與自動化隔離。</p>
+              <div class="matrix-specs">
+                <div class="spec-row"><span>重大告警回應</span><strong>&le; 15 分鐘</strong></div>
+                <div class="spec-row"><span>日誌保留週期</span><strong>365 天冷儲存</strong></div>
+                <div class="spec-row"><span>涵蓋架構</span><strong>地端 + AWS / Azure / GCP</strong></div>
+              </div>
+            </div>
+            <div class="matrix-card-foot">
+              <a href="service-detail.html" class="card-link">檢視架構規格 →</a>
+              <a href="booking.html" class="mono" style="font-size:0.8rem; color:var(--text-muted);">申請 POC</a>
+            </div>
+          </article>
+
+          <article class="matrix-card">
+            <div class="matrix-card-media">
+              <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80" alt="零信任身分驗證與存取控管數據面板" loading="lazy" />
+            </div>
+            <div class="matrix-card-head">
+              <span class="matrix-code">MOD-02 // ZTNA-IAM</span>
+              <span class="matrix-status">ZERO TRUST</span>
+            </div>
+            <div class="matrix-card-body">
+              <h3>零信任微隔離與身分治理</h3>
+              <p>以身分與裝置健康度取代傳統 VPN 邊界信任，實施最小權限存取控制與特權帳號動態錄影稽核。</p>
+              <div class="matrix-specs">
+                <div class="spec-row"><span>驗證模型</span><strong>FIDO2 + 裝置合規檢查</strong></div>
+                <div class="spec-row"><span>橫向移動降幅</span><strong>最高降低 94%</strong></div>
+                <div class="spec-row"><span>導入週期</span><strong>4 - 6 週分階段上線</strong></div>
+              </div>
+            </div>
+            <div class="matrix-card-foot">
+              <a href="services.html" class="card-link">查看防禦矩陣 →</a>
+              <a href="booking.html" class="mono" style="font-size:0.8rem; color:var(--text-muted);">架構諮詢</a>
+            </div>
+          </article>
+
+          <article class="matrix-card">
+            <div class="matrix-card-media">
+              <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1200&q=80" alt="紅隊滲透測試與程式漏洞分析" loading="lazy" />
+            </div>
+            <div class="matrix-card-head">
+              <span class="matrix-code">MOD-03 // RED-TEAM</span>
+              <span class="matrix-status">BAS &amp; PENTEST</span>
+            </div>
+            <div class="matrix-card-body">
+              <h3>紅隊演練與合規滲透測試</h3>
+              <p>模擬 APT 組織真實攻擊路徑，涵蓋外部暴露面、AD 網域提權、API 商業邏輯與社交工程演練。</p>
+              <div class="matrix-specs">
+                <div class="spec-row"><span>合規對應</span><strong>金管會 / ISO 27001 / PCI-DSS</strong></div>
+                <div class="spec-row"><span>複測保證</span><strong>90 天內免費驗證修補</strong></div>
+                <div class="spec-row"><span>交付文件</span><strong>高階摘要 + PoC 修補指引</strong></div>
+              </div>
+            </div>
+            <div class="matrix-card-foot">
+              <a href="process.html" class="card-link">了解演練流程 →</a>
+              <a href="booking.html" class="mono" style="font-size:0.8rem; color:var(--text-muted);">預約演練</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Incident Case Study Metric Cards -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">INCIDENT TELEMETRY // 02</span>
+          <h2 class="section-title">實戰阻斷紀錄與量化防禦成效</h2>
+          <p class="section-desc">從半導體供應鏈勒索軟體事件到跨國金控零信任改造，每一個案例皆經由事件時間軸與稽核指標驗證。</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="case-card">
+            <div class="case-media">
+              <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80" alt="半導體晶圓廠 OT 與 IT 網路隔離實戰案例" loading="lazy" />
+              <span class="case-tag">SEMICONDUCTOR // OT+IT</span>
+            </div>
+            <div class="case-body">
+              <h3>竹科 12 吋晶圓供應鏈勒索軟體緊急圍堵</h3>
+              <p>於凌晨偵測異常 Kerberos 黃金票證攻擊後，自動切斷 48 個跨廠區 VLAN 並保留記憶體鑑識映像，產線零停機。</p>
+              <div class="case-metrics">
+                <div class="metric-box"><span class="val">14 分鐘</span><span class="lbl">完成全網隔離</span></div>
+                <div class="metric-box"><span class="val">0 台</span><span class="lbl">產線機台受感染</span></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="case-card">
+            <div class="case-media">
+              <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80" alt="金融科技雲端原生架構合規與稽核儀表板" loading="lazy" />
+              <span class="case-tag">FINTECH // CLOUD SOC</span>
+            </div>
+            <div class="case-body">
+              <h3>數位銀行多雲 Kubernetes 零信任治理</h3>
+              <p>統一納管 320+ 微服務與 API 閘道遙測，建立自動化容器映像檔掃描與即時憑證輪換機制。</p>
+              <div class="case-metrics">
+                <div class="metric-box"><span class="val">100%</span><span class="lbl">金管會稽核零缺失</span></div>
+                <div class="metric-box"><span class="val">-82%</span><span class="lbl">誤報告警噪音</span></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="case-card">
+            <div class="case-media">
+              <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1200&q=80" alt="AI 自動化威脅情資關聯分析引擎" loading="lazy" />
+              <span class="case-tag">SAAS // RED TEAM</span>
+            </div>
+            <div class="case-body">
+              <h3>跨境電商 API 憑證填充與自動化防禦</h3>
+              <p>透過紅隊模擬揭露 OAuth 權杖重放弱點，於 72 小時內部署邊緣行為指紋驗證與速率限制規則。</p>
+              <div class="case-metrics">
+                <div class="metric-box"><span class="val">99.94%</span><span class="lbl">惡意機器人攔截率</span></div>
+                <div class="metric-box"><span class="val">72 小時</span><span class="lbl">高風險弱點清零</span></div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div style="margin-top:32px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
+          <a href="portfolio.html" class="btn btn-secondary">瀏覽全部 6 筆實戰情資案例</a>
+          <a href="reviews.html" class="card-link">查看企業資安長真實見證 →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Compliance & Inline Audit CTA -->
+    <section class="section">
+      <div class="container">
+        <div class="cta-banner">
+          <div style="max-width:640px;">
+            <span class="eyebrow">EXPOSURE AUDIT // FREE ASSESSMENT</span>
+            <h2 style="font-size:1.75rem; margin-bottom:10px;">48 小時掌握您的外部暴露面與勒索風險評分</h2>
+            <p style="color:var(--text-secondary);">無須安裝代理程式。提供企業網域與 ASN 範圍，由 AEGIS CORE 情資團隊產出非侵入式外部攻擊面盤點報告。</p>
+          </div>
+          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <a href="booking.html" class="btn btn-primary">立即預約資安健檢</a>
+            <a href="contact.html" class="btn btn-secondary">聯繫緊急事件專線</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand-logo" style="margin-bottom:12px;">
+            <span class="brand-mark">A7</span>
+            <span class="brand-text">
+              <span class="brand-name">AEGIS CORE</span>
+              <span class="brand-sub">曜盾資安戰情中心</span>
+            </span>
+          </a>
+          <p style="color:var(--text-secondary); font-size:0.9rem;">專注於 24/7 SOC 託管監控、零信任網路架構與紅隊實戰演練的企業級資安夥伴。</p>
+          <div class="iso-badges" aria-label="國際資安合規認證">
+            <span class="iso-badge">ISO/IEC 27001:2022</span>
+            <span class="iso-badge">SOC 2 TYPE II</span>
+            <span class="iso-badge">CSA STAR</span>
+            <span class="iso-badge">FIRST CSIRT</span>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">防禦與架構</h3>
+          <ul class="footer-links">
+            <li><a href="services.html">防禦矩陣總覽</a></li>
+            <li><a href="service-detail.html">24/7 MDR 方案詳情</a></li>
+            <li><a href="process.html">四階段導入流程</a></li>
+            <li><a href="portfolio.html">情資實戰案例</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">信任與知識庫</h3>
+          <ul class="footer-links">
+            <li><a href="about.html">關於曜盾戰情團隊</a></li>
+            <li><a href="reviews.html">企業資安長見證</a></li>
+            <li><a href="blog.html">威脅情資誌專欄</a></li>
+            <li><a href="faq.html">採購與合規 FAQ</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">24/7 CSIRT 緊急通報</h3>
+          <ul class="footer-links" style="color:var(--text-secondary); font-size:0.9rem;">
+            <li>專線：<span class="mono text-cyan">(02) 8758-4409</span></li>
+            <li>信箱：<span class="mono">soc@aegiscore.tw</span></li>
+            <li>地址：台北市南港區經貿二路 188 號 16 樓</li>
+            <li><a href="booking.html" class="text-emerald mono">→ 預約企業資安健檢</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 AEGIS CORE 曜盾資安戰情中心. All rights reserved.</span>
+        <span class="mono">TLP:CLEAR // ALL SYSTEMS OPERATIONAL</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

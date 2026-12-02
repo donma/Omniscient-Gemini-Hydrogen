@@ -1,0 +1,26 @@
+{
+  "id": "template-008",
+  "name": "Premium Car",
+  "industryCategory": "零售商品",
+  "industry": ["頂級車商", "超跑展間", "車體鍍膜工藝"],
+  "colors": ["碳黑色", "拉絲金屬銀", "卡鉗紅點綴"],
+  "backgroundMode": "dark",
+  "features": [
+    "動力規格篩選",
+    "馬力零百里程標籤",
+    "遙測數據疊加 Hero",
+    "預約私人試駕",
+    "表單模擬送出",
+    "FAQ 手風琴",
+    "強 SEO",
+    "AutoDealer Schema",
+    "圖片豐富"
+  ],
+  "layout": ["商品型 Grid Catalog", "遙測儀表板疊加", "展間據點頁尾"],
+  "pages": 12,
+  "hasZip": false,
+  "hasPrompt": true,
+  "hasPreview": true,
+  "imageRich": true,
+  "status": "candidate"
+}

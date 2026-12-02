@@ -1,0 +1,73 @@
+/* ==========================================================================
+   SUNNYFEST 陽光鄰里生活節 — Responsive Stylesheet (T024)
+   Mobile hamburger is positioned on the LEFT below 1180px
+   ========================================================================== */
+
+@media (max-width: 1180px) {
+  .main-nav {
+    display: none;
+  }
+
+  .mobile-menu-toggle {
+    display: inline-flex;
+    order: -1;
+  }
+
+  .brand-logo {
+    margin-right: auto;
+  }
+
+  .mobile-quick-rsvp {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 980px) {
+  .hero-collage-grid,
+  .split-grid,
+  .cards-grid-3,
+  .scrapbook-grid,
+  .timetable-panel.active {
+    grid-template-columns: 1fr;
+  }
+
+  .cards-grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 680px) {
+  .section {
+    padding: 52px 0;
+  }
+
+  .hero-banner-block {
+    padding: 26px 22px;
+  }
+
+  .hero-stats-strip,
+  .hero-sub-split,
+  .cards-grid-2,
+  .cards-grid-4,
+  .form-grid,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .slot-card {
+    grid-template-columns: 1fr;
+  }
+
+  .cta-banner {
+    padding: 28px 22px;
+  }
+
+  .scrapbook-card:nth-child(2),
+  .scrapbook-card:nth-child(3) {
+    transform: none;
+  }
+}

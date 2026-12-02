@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NexFlow AI 智流雲｜企業級 AI 工作流編排與智能代理 SaaS 平台</title>
+  <meta name="description" content="NexFlow AI 智流雲提供企業級 AI 工作流編排、多模型路由、Hybrid RAG 知識庫與 SOC2 零保留安全護欄，協助研發與營運團隊將重複作業自動化。">
+  <meta property="og:title" content="NexFlow AI 智流雲｜企業級 AI 工作流編排平台">
+  <meta property="og:description" content="以 Bento 模組化工作流與即時算力路由，打造零幻覺、低延遲的企業級 AI 代理雲端平台。">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_TW">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "NexFlow AI 智流雲",
+    "url": "https://nexflow.example.com",
+    "logo": "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1200&q=80",
+    "description": "台灣領先的企業級 AI 工作流編排與智能代理 SaaS 平台，提供多模型路由、Hybrid RAG 與 SOC2 合規基礎設施。",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "信義區松仁路 89 號 16 樓",
+      "addressLocality": "台北市",
+      "addressCountry": "TW"
+    },
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "telephone": "+886-2-8789-4200",
+      "contactType": "sales",
+      "availableLanguage": ["zh-Hant", "en"]
+    }
+  }
+  </script>
+</head>
+<body>
+  <!-- Floating Pill Navbar -->
+  <header class="site-header">
+    <nav class="pill-navbar" aria-label="主導覽列">
+      <a href="index.html" class="brand-logo">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+            <path d="M2 17l10 5 10-5"/>
+            <path d="M2 12l10 5 10-5"/>
+          </svg>
+        </span>
+        <span>NexFlow AI</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link active">首頁</a></li>
+        <li><a href="services.html" class="nav-link">解決方案</a></li>
+        <li><a href="portfolio.html" class="nav-link">客戶案例</a></li>
+        <li><a href="process.html" class="nav-link">導入流程</a></li>
+        <li><a href="blog.html" class="nav-link">技術專欄</a></li>
+        <li><a href="about.html" class="nav-link">關於團隊</a></li>
+        <li class="nav-dropdown">
+          <a href="service-detail.html" class="nav-link">探索更多 ▾</a>
+          <ul class="nav-dropdown-menu">
+            <li><a href="service-detail.html">方案詳情</a></li>
+            <li><a href="reviews.html">客戶見證</a></li>
+            <li><a href="faq.html">常見問題</a></li>
+            <li><a href="blog-detail.html">專欄文章</a></li>
+            <li><a href="contact.html">聯絡我們</a></li>
+          </ul>
+        </li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="contact.html" class="btn-pill btn-glass btn-sm">聯絡我們</a>
+        <a href="booking.html" class="btn-pill btn-primary btn-sm">預約 Demo</a>
+        <button id="mobileMenuBtn" class="mobile-menu-btn" aria-label="開啟選單" aria-expanded="false" aria-controls="mobileDrawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Right Mobile Drawer -->
+  <div id="drawerBackdrop" class="drawer-backdrop"></div>
+  <aside id="mobileDrawer" class="mobile-drawer" aria-label="行動版導覽選單">
+    <div class="drawer-header">
+      <span class="brand-logo">NexFlow AI 導覽</span>
+      <button id="drawerCloseBtn" class="drawer-close" aria-label="關閉選單">✕</button>
+    </div>
+    <ul class="drawer-nav">
+      <li><a href="index.html" class="active">首頁</a></li>
+      <li><a href="about.html">關於團隊</a></li>
+      <li><a href="services.html">解決方案</a></li>
+      <li><a href="service-detail.html">方案詳情</a></li>
+      <li><a href="portfolio.html">客戶案例</a></li>
+      <li><a href="reviews.html">客戶見證</a></li>
+      <li><a href="process.html">導入流程</a></li>
+      <li><a href="faq.html">常見問題</a></li>
+      <li><a href="blog.html">技術專欄</a></li>
+      <li><a href="blog-detail.html">專欄文章</a></li>
+      <li><a href="booking.html">預約 Demo</a></li>
+      <li><a href="contact.html">聯絡我們</a></li>
+    </ul>
+    <a href="booking.html" class="btn-pill btn-primary" style="width:100%; margin-top:auto;">立即預約企業 Demo</a>
+  </aside>
+
+  <main>
+    <!-- Centered Glow Prompt-Preview Hero -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="hero-centered">
+          <span class="eyebrow-pill">
+            <span class="pulse-dot"></span>
+            NexFlow Engine v4.2 正式上線 · 延遲低於 150ms
+          </span>
+          <h1 class="hero-title">
+            將企業知識與工作流<br>
+            編排為<span class="text-gradient">可稽核的 AI 算力引擎</span>
+          </h1>
+          <p class="hero-subtitle">
+            專為高合規與高併發團隊打造的 AI SaaS 平台。整合多模型動態路由、Hybrid RAG 檢索與即時安全護欄，讓您的 AI Agent 在幾分鐘內從原型走向生產環境。
+          </p>
+          <div class="hero-cta-group">
+            <a href="booking.html" class="btn-pill btn-primary">免費開啟 14 天試用</a>
+            <a href="booking.html#demo-form" class="btn-pill btn-glass">預約架構師 Demo →</a>
+          </div>
+
+          <!-- Interactive Prompt Preview Console -->
+          <div class="prompt-console" aria-label="互動式 Prompt 預覽主控台">
+            <div class="console-topbar">
+              <div class="window-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <div class="prompt-tabs" role="tablist">
+                <button class="prompt-tab active" data-preset="support" role="tab">客服自動分流</button>
+                <button class="prompt-tab" data-preset="rag" role="tab">財報 RAG 摘要</button>
+                <button class="prompt-tab" data-preset="sql" role="tab">SQL 智慧查詢</button>
+                <button class="prompt-tab" data-preset="code" role="tab">程式碼審查 Agent</button>
+              </div>
+            </div>
+            <div class="console-body">
+              <div class="console-pane">
+                <div class="pane-label">
+                  <span>Prompt Orchestrator</span>
+                  <span id="promptModelMeta">router: nexflow-agent-v4</span>
+                </div>
+                <div id="promptInputPreview" class="prompt-box">
+                  「協助分析近 24 小時 VIP 客戶的退款工單，自動比對物流異常紀錄並草擬補償方案，高風險案件轉交值班主管。」
+                </div>
+                <div class="console-meta-row">
+                  <span class="meta-chip">PII 自動遮罩：已啟用</span>
+                  <span class="meta-chip">幻覺護欄：Strict Mode</span>
+                  <span class="meta-chip" id="promptLatencyMeta">142 ms · 99.4% confidence</span>
+                </div>
+              </div>
+              <div class="console-pane">
+                <div class="pane-label">
+                  <span>Structured Agent Output</span>
+                  <span>JSON / Telemetry</span>
+                </div>
+                <pre id="promptOutputPreview" class="output-code">{
+  "workflow": "vip-refund-triage",
+  "tickets_scanned": 128,
+  "auto_resolved": 114,
+  "escalated_to_lead": 14,
+  "action_plan": {
+    "coupon_issued": "NT$300 物流延遲補償券",
+    "crm_sync": "Salesforce & Zendesk 已同步",
+    "sla_saved": "節省 18.5 小時人工審核"
+  }
+}</pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bento Grid Feature Modules -->
+    <section class="section-block">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow-pill">核心 Bento 模組架構</span>
+          <h2 class="section-title">為生產環境設計的 <span class="text-gradient">AI 基礎設施</span></h2>
+          <p class="section-desc">擺脫脆弱的單一 Prompt 腳本。透過可視化節點編排、自動化評測與多雲模型容錯切換，確保每一次推論都可追蹤、可重現。</p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card span-7">
+            <div class="bento-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><path d="M10 6.5h4M17.5 10v4M6.5 10v7.5H14"/></svg>
+            </div>
+            <h3>視覺化多代理工作流編排 (Agent Flow)</h3>
+            <p>支援條件分支、並行迴圈與人工審核斷點（Human-in-the-Loop），直接串接內部 ERP、Slack、Jira 與 Webhook。</p>
+            <div class="bento-media">
+              <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80" alt="NexFlow AI 即時工作流與算力監控儀表板" loading="lazy">
+            </div>
+          </article>
+
+          <article class="bento-card span-5">
+            <div class="bento-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3>SOC2 Type II 與零資料保留</h3>
+            <p>企業對話與向量索引全程 AES-256 加密，支援 VPC 私有部署與資料落地台灣機房，絕不用於訓練公有模型。</p>
+            <div class="kpi-number text-gradient">99.99%</div>
+            <p>企業級 SLA 可用性承諾與多區域自動容錯切換。</p>
+            <div class="tag-row">
+              <span class="tech-tag">ISO 27001</span>
+              <span class="tech-tag">SOC2 Type II</span>
+              <span class="tech-tag">VPC Peering</span>
+            </div>
+          </article>
+
+          <article class="bento-card span-4">
+            <div class="bento-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+            </div>
+            <h3>動態多模型路由</h3>
+            <p>依據任務複雜度自動在 Gemini、Claude、GPT 與地端 Llama 之間切換，平均降低 47% Token 推論成本。</p>
+            <div class="kpi-number text-gradient">-47%</div>
+            <p>API 推論費用優化幅度</p>
+          </article>
+
+          <article class="bento-card span-8">
+            <div class="bento-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+            </div>
+            <h3>Hybrid RAG 企業知識檢索與引用追溯</h3>
+            <p>結合語意向量與 BM25 關鍵字混合檢索，並內建 Cross-Encoder Reranker，每句回答皆附帶原始文件頁碼與段落驗證。</p>
+            <div class="bento-media" style="aspect-ratio: 21 / 9;">
+              <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1200&q=80" alt="抽象 3D 神經網路與向量檢索視覺化" loading="lazy">
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Customer Automation ROI Bento Cards -->
+    <section class="section-block">
+      <div class="container">
+        <div class="section-header centered">
+          <span class="eyebrow-pill">實證投資報酬率</span>
+          <h2 class="section-title">台灣與亞太團隊的 <span class="text-gradient">真實自動化戰果</span></h2>
+          <p class="section-desc">從金融合規審核到跨國電商客服，NexFlow AI 已協助超過 180 家中大型企業部署可量化的智慧工作流。</p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card span-4">
+            <span class="tech-tag">金融科技 · 星海金控</span>
+            <div class="kpi-number text-gradient">-68%</div>
+            <h3>法遵文件審閱工時</h3>
+            <p>導入 Hybrid RAG 與條款比對 Agent，將每日 400 份授信合約初審時間從 6 小時縮短至 45 分鐘。</p>
+            <div class="bento-media">
+              <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1200&q=80" alt="金融科技安全監控與數據加密" loading="lazy">
+            </div>
+          </article>
+
+          <article class="bento-card span-4">
+            <span class="tech-tag">跨境電商 · 雲杉零售</span>
+            <div class="kpi-number text-gradient">4.2x</div>
+            <h3>多語系客服處理量能</h3>
+            <p>串接 Shopify 與物流 API，由 AI Agent 自動處理繁中、日、英三語退換貨查詢，首次接觸解決率達 84%。</p>
+            <div class="bento-media">
+              <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80" alt="跨境電商 SaaS 營運數據分析" loading="lazy">
+            </div>
+          </article>
+
+          <article class="bento-card span-4">
+            <span class="tech-tag">軟體研發 · 曜石雲端</span>
+            <div class="kpi-number text-gradient">+310%</div>
+            <h3>內部工程知識檢索效率</h3>
+            <p>整合 Confluence、GitLab PR 與 PagerDuty 事故報告，新進工程師平均除錯時間減少 52%。</p>
+            <div class="bento-media">
+              <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1200&q=80" alt="軟體工程團隊協作開發環境" loading="lazy">
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- API & SDK Quick Integration Bento -->
+    <section class="section-block">
+      <div class="container">
+        <div class="bento-grid">
+          <div class="bento-card span-5">
+            <span class="eyebrow-pill">Developer-First SDK</span>
+            <h2 class="section-title" style="font-size:2rem;">三行程式碼接入<br>企業級 Agent 引擎</h2>
+            <p>提供完整 TypeScript、Python SDK 與 OpenAI 相容閘道器，無需重構現有微服務即可享有自動快取、重試與追蹤遙測。</p>
+            <div class="hero-cta-group" style="justify-content:flex-start; margin:26px 0 0;">
+              <a href="service-detail.html" class="btn-pill btn-primary btn-sm">查看完整架構規格</a>
+              <a href="process.html" class="btn-pill btn-glass btn-sm">了解 4 週導入流程</a>
+            </div>
+          </div>
+          <div class="bento-card span-7">
+            <div class="prompt-tabs" style="margin-bottom:16px;">
+              <button class="prompt-tab active" data-sdk-tab="ts">TypeScript</button>
+              <button class="prompt-tab" data-sdk-tab="py">Python</button>
+              <button class="prompt-tab" data-sdk-tab="curl">cURL</button>
+            </div>
+            <pre class="code-block" data-sdk-panel="ts">import { NexFlow } from '@nexflow/sdk';
+
+const client = new NexFlow({ apiKey: process.env.NEXFLOW_KEY });
+const result = await client.workflows.run('vip-refund-triage', {
+  ticketId: 'TCK-90482',
+  guardrail: 'strict',
+  traceId: 'req_tw_2026_01'
+});
+console.log(result.actionPlan);</pre>
+            <pre class="code-block" data-sdk-panel="py" style="display:none;">from nexflow import NexFlowClient
+
+client = NexFlowClient(api_key="nf_live_...")
+res = client.workflows.run(
+    workflow_id="vip-refund-triage",
+    payload={"ticket_id": "TCK-90482", "guardrail": "strict"}
+)
+print(res.action_plan)</pre>
+            <pre class="code-block" data-sdk-panel="curl" style="display:none;">curl -X POST https://api.nexflow.tw/v4/workflows/run \
+  -H "Authorization: Bearer $NEXFLOW_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"workflow":"vip-refund-triage","ticketId":"TCK-90482"}'</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Dual-Pill CTA -->
+    <section class="section-block" style="padding-top:20px;">
+      <div class="container">
+        <div class="bento-card" style="text-align:center; padding:56px 32px; background:linear-gradient(135deg, rgba(99,102,241,0.22), rgba(17,22,37,0.9)); border-color:rgba(99,102,241,0.4);">
+          <span class="eyebrow-pill">立即啟動 AI 轉型</span>
+          <h2 class="section-title" style="max-width:680px; margin:18px auto 14px;">準備好打造零幻覺的<span class="text-gradient">企業級 AI 工作流</span>了嗎？</h2>
+          <p class="section-desc" style="max-width:580px; margin:0 auto 28px;">立即申請 14 天沙盒試用金鑰，或預約台北技術架構師進行一對一情境評估。</p>
+          <div class="hero-cta-group" style="margin-bottom:0;">
+            <a href="booking.html" class="btn-pill btn-primary">免費開啟試用</a>
+            <a href="booking.html#demo-form" class="btn-pill btn-glass">預約專屬 Demo</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modern SaaS Newsletter + Sitemap Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-newsletter">
+        <div>
+          <h3 style="font-size:1.35rem; font-weight:700; margin-bottom:6px;">訂閱 AI 工程與自動化雙週報</h3>
+          <p style="color:var(--text-secondary); font-size:0.92rem;">每兩週精選 Hybrid RAG 實戰架構、Token 成本優化與台灣企業導入案例。</p>
+        </div>
+        <form class="newsletter-form">
+          <input type="email" placeholder="輸入您的企業信箱..." required aria-label="電子報訂閱信箱">
+          <button type="submit" class="btn-pill btn-primary">訂閱雙週報</button>
+        </form>
+      </div>
+
+      <div class="footer-sitemap">
+        <div class="footer-col">
+          <a href="index.html" class="brand-logo" style="margin-bottom:14px;">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            </span>
+            <span>NexFlow AI 智流雲</span>
+          </a>
+          <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:16px;">台北市信義區松仁路 89 號 16 樓<br>服務專線：(02) 8789-4200</p>
+          <span class="status-badge">● All Systems Operational (99.99%)</span>
+        </div>
+
+        <div class="footer-col">
+          <h4>產品與方案</h4>
+          <ul class="footer-links">
+            <li><a href="services.html">解決方案與定價</a></li>
+            <li><a href="service-detail.html">方案架構詳情</a></li>
+            <li><a href="process.html">4 週企業導入流程</a></li>
+            <li><a href="booking.html">預約 Demo 與試用</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>實證與資源</h4>
+          <ul class="footer-links">
+            <li><a href="portfolio.html">客戶成功案例</a></li>
+            <li><a href="reviews.html">客戶見證評價</a></li>
+            <li><a href="blog.html">技術工程專欄</a></li>
+            <li><a href="blog-detail.html">RAG 架構深度文章</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>公司與支援</h4>
+          <ul class="footer-links">
+            <li><a href="about.html">關於團隊</a></li>
+            <li><a href="faq.html">常見問題 FAQ</a></li>
+            <li><a href="contact.html">聯絡我們</a></li>
+            <li><a href="https://line.me" target="_blank" rel="noopener">官方 LINE 技術諮詢</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 NexFlow AI 智流雲股份有限公司. All rights reserved.</span>
+        <span>SOC2 Type II · ISO 27001 · Made in Taipei</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

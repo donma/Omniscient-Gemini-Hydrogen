@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>常見問題 FAQ｜NexFlow AI 智流雲</title>
+  <meta name="description" content="解答關於 NexFlow AI 資料隱私保護、VPC 私有雲部署、多模型計費方式、繁體中文 RAG 準確率與導入時程的常見問題。">
+  <meta property="og:title" content="常見問題 FAQ｜NexFlow AI 智流雲">
+  <meta property="og:description" content="關於企業 AI 安全護欄、計費機制與系統串接的完整問答集。">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_TW">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="pill-navbar" aria-label="主導覽列">
+      <a href="index.html" class="brand-logo">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></span>
+        <span>NexFlow AI</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">首頁</a></li>
+        <li><a href="services.html" class="nav-link">解決方案</a></li>
+        <li><a href="portfolio.html" class="nav-link">客戶案例</a></li>
+        <li><a href="process.html" class="nav-link">導入流程</a></li>
+        <li><a href="blog.html" class="nav-link">技術專欄</a></li>
+        <li><a href="about.html" class="nav-link">關於團隊</a></li>
+        <li class="nav-dropdown">
+          <a href="service-detail.html" class="nav-link active">探索更多 ▾</a>
+          <ul class="nav-dropdown-menu">
+            <li><a href="service-detail.html">方案詳情</a></li>
+            <li><a href="reviews.html">客戶見證</a></li>
+            <li><a href="faq.html" class="active">常見問題</a></li>
+            <li><a href="blog-detail.html">專欄文章</a></li>
+            <li><a href="contact.html">聯絡我們</a></li>
+          </ul>
+        </li>
+      </ul>
+      <div class="nav-actions">
+        <a href="contact.html" class="btn-pill btn-glass btn-sm">聯絡我們</a>
+        <a href="booking.html" class="btn-pill btn-primary btn-sm">預約 Demo</a>
+        <button id="mobileMenuBtn" class="mobile-menu-btn" aria-label="開啟選單" aria-expanded="false" aria-controls="mobileDrawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <div id="drawerBackdrop" class="drawer-backdrop"></div>
+  <aside id="mobileDrawer" class="mobile-drawer" aria-label="行動版導覽選單">
+    <div class="drawer-header">
+      <span class="brand-logo">NexFlow AI 導覽</span>
+      <button id="drawerCloseBtn" class="drawer-close" aria-label="關閉選單">✕</button>
+    </div>
+    <ul class="drawer-nav">
+      <li><a href="index.html">首頁</a></li>
+      <li><a href="about.html">關於團隊</a></li>
+      <li><a href="services.html">解決方案</a></li>
+      <li><a href="service-detail.html">方案詳情</a></li>
+      <li><a href="portfolio.html">客戶案例</a></li>
+      <li><a href="reviews.html">客戶見證</a></li>
+      <li><a href="process.html">導入流程</a></li>
+      <li><a href="faq.html" class="active">常見問題</a></li>
+      <li><a href="blog.html">技術專欄</a></li>
+      <li><a href="blog-detail.html">專欄文章</a></li>
+      <li><a href="booking.html">預約 Demo</a></li>
+      <li><a href="contact.html">聯絡我們</a></li>
+    </ul>
+    <a href="booking.html" class="btn-pill btn-primary" style="width:100%; margin-top:auto;">立即預約企業 Demo</a>
+  </aside>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="page-hero-card">
+          <div>
+            <span class="eyebrow-pill">Knowledge & FAQ</span>
+            <h1>企業導入 AI 前最關心的 <span class="text-gradient">常見問題</span></h1>
+            <p>從資安合規、模型路由計費到地端 VPC 部署，這裡整理了技術與採購團隊最常詢問的細節。</p>
+          </div>
+          <div class="hero-stat-stack">
+            <div class="hero-stat-pill"><span>技術文件完整度</span><strong>100% OpenAPI</strong></div>
+            <div class="hero-stat-pill"><span>平均客服回應</span><strong>&lt; 2 小時</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <div class="container" style="max-width:920px;">
+        <div class="faq-list">
+          <div class="faq-item open">
+            <button class="faq-question" type="button">
+              <span>1. 我們上傳的企業文件與對話紀錄，會被用來訓練公有 AI 模型嗎？</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer" style="max-height:240px;">
+              <div class="faq-answer-inner">絕對不會。NexFlow AI 與所有合作模型供應商皆簽署企業級 Zero Data Retention（零資料保留）協議，且全平台通過 SOC2 Type II 與 ISO 27001 認證。您的檔案與向量索引僅儲存於您指定的加密隔離空間中。</div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" type="button">
+              <span>2. 是否支援部署在我們自己的 AWS / GCP VPC 或地端機房？</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">支援。Enterprise 方案提供完整的 Helm Chart 與 Terraform 腳本，可直接部署於貴公司的 AWS EKS、GCP GKE 私有虛擬網路，或完全斷網的地端 GPU 叢集（搭配 vLLM / Ollama 推論節點）。</div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" type="button">
+              <span>3. Hybrid RAG 如何確保 AI 不會產生「幻覺」或編造不存在的條文？</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">我們採用「語意向量 + BM25 關鍵字」雙重召回，再經過 Cross-Encoder Reranker 精排。回答生成後，系統會執行 Grounding Verifier 護欄比對，強制每項結論附上原始文件名稱與頁碼，無法驗證的句子將自動攔截。</div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" type="button">
+              <span>4. 如果我們已經有自己的 OpenAI / Gemini API Key，可以直接串接嗎？</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">可以，NexFlow 支援 BYOK（Bring Your Own Key）模式。您可以直接綁定企業自有的雲端 API 金鑰，並利用 NexFlow 的語意快取、動態路由與安全護欄功能來統一控管成本。</div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" type="button">
+              <span>5. 從簽約到第一個 AI 工作流正式上線通常需要多久？</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">一般 SaaS 雲端客戶最快可在 3 個工作天內完成知識庫串接與沙盒驗證；中大型企業若需串接內部 ERP 與 SSO，遵循我們的「4 週標準導入流程」即可穩健上線。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-newsletter">
+        <div>
+          <h3 style="font-size:1.35rem; font-weight:700; margin-bottom:6px;">訂閱 AI 工程與自動化雙週報</h3>
+          <p style="color:var(--text-secondary); font-size:0.92rem;">每兩週精選 Hybrid RAG 實戰架構、Token 成本優化與台灣企業導入案例。</p>
+        </div>
+        <form class="newsletter-form">
+          <input type="email" placeholder="輸入您的企業信箱..." required aria-label="電子報訂閱信箱">
+          <button type="submit" class="btn-pill btn-primary">訂閱雙週報</button>
+        </form>
+      </div>
+      <div class="footer-sitemap">
+        <div class="footer-col">
+          <a href="index.html" class="brand-logo" style="margin-bottom:14px;">
+            <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></span>
+            <span>NexFlow AI 智流雲</span>
+          </a>
+          <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:16px;">台北市信義區松仁路 89 號 16 樓<br>服務專線：(02) 8789-4200</p>
+          <span class="status-badge">● All Systems Operational (99.99%)</span>
+        </div>
+        <div class="footer-col">
+          <h4>產品與方案</h4>
+          <ul class="footer-links">
+            <li><a href="services.html">解決方案與定價</a></li>
+            <li><a href="service-detail.html">方案架構詳情</a></li>
+            <li><a href="process.html">4 週企業導入流程</a></li>
+            <li><a href="booking.html">預約 Demo 與試用</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>實證與資源</h4>
+          <ul class="footer-links">
+            <li><a href="portfolio.html">客戶成功案例</a></li>
+            <li><a href="reviews.html">客戶見證評價</a></li>
+            <li><a href="blog.html">技術工程專欄</a></li>
+            <li><a href="blog-detail.html">RAG 架構深度文章</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>公司與支援</h4>
+          <ul class="footer-links">
+            <li><a href="about.html">關於團隊</a></li>
+            <li><a href="faq.html">常見問題 FAQ</a></li>
+            <li><a href="contact.html">聯絡我們</a></li>
+            <li><a href="https://line.me" target="_blank" rel="noopener">官方 LINE 技術諮詢</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 NexFlow AI 智流雲股份有限公司. All rights reserved.</span>
+        <span>SOC2 Type II · ISO 27001 · Made in Taipei</span>
+      </div>
+    </div>
+  </footer>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

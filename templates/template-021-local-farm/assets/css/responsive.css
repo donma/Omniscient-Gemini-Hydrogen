@@ -1,0 +1,83 @@
+/* ==========================================================================
+   Template 021: Local Farm — Responsive Rules
+   ========================================================================== */
+
+@media (max-width: 1180px) {
+  .hamburger-btn {
+    display: inline-flex;
+  }
+
+  .primary-nav {
+    display: none;
+  }
+
+  .hero-story-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .hero-inset-card {
+    left: 1rem;
+    bottom: -1rem;
+  }
+
+  .season-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .chapter-header {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .chapter-split,
+  .card-grid-3,
+  .card-grid-2,
+  .timeline-item {
+    grid-template-columns: 1fr;
+  }
+
+  .chapter-split.reverse .chapter-media {
+    order: 0;
+  }
+}
+
+@media (max-width: 680px) {
+  .container,
+  .container-narrow {
+    padding: 0 1.25rem;
+  }
+
+  .chapter-strip-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+  }
+
+  .hero-elevation-bar,
+  .season-grid,
+  .form-grid,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-inset-card {
+    position: static;
+    width: 100%;
+    margin-top: 1rem;
+  }
+
+  .timeline-list {
+    padding-left: 1.5rem;
+  }
+
+  .timeline-item::before {
+    left: -2rem;
+  }
+}

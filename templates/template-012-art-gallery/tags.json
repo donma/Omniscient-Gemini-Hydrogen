@@ -1,0 +1,27 @@
+{
+  "id": "template-012",
+  "name": "Art Gallery",
+  "industryCategory": "活動組織",
+  "industry": ["當代藝廊", "美術館", "藝術策展空間"],
+  "colors": ["深灰色", "炭灰底", "藝廊黃銅金"],
+  "backgroundMode": "dark",
+  "features": [
+    "左側垂直導覽軌",
+    "博物館作品說明牌",
+    "當期展覽圖錄篩選",
+    "私人鑑賞室預約",
+    "策展顧問服務",
+    "FAQ",
+    "表單假送出",
+    "強 SEO",
+    "LocalBusiness Schema",
+    "Article Schema"
+  ],
+  "layout": ["Left Rail 左側導覽型", "美術館圖錄版面", "策展展覽網站"],
+  "pages": 12,
+  "hasZip": false,
+  "hasPrompt": true,
+  "hasPreview": true,
+  "imageRich": true,
+  "status": "candidate"
+}

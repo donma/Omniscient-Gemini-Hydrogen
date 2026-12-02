@@ -1,0 +1,101 @@
+/* ==========================================================================
+   MOKU GALLERY 墨境當代藝廊 — Responsive Rules
+   ========================================================================== */
+
+@media (max-width: 1200px) {
+  .container {
+    padding: 0 32px;
+  }
+
+  .placard-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .process-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 1024px) {
+  /* Hide persistent desktop left rail; enable mobile topbar + left drawer */
+  .left-rail {
+    display: none;
+  }
+
+  .mobile-topbar {
+    display: flex;
+  }
+
+  .gallery-main {
+    margin-left: 0;
+    padding-top: var(--topbar-height);
+  }
+
+  .plate-grid,
+  .page-header-grid,
+  .split-grid,
+  .viewing-room-banner,
+  .form-split {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .viewing-room-actions {
+    align-items: flex-start;
+  }
+
+  .roster-grid,
+  .journal-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 20px;
+  }
+
+  .section {
+    padding: 56px 0;
+  }
+
+  .exhibition-plate-hero {
+    padding: 40px 0 52px;
+  }
+
+  .section-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .plate-specs {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .placard-grid,
+  .advisory-grid,
+  .roster-grid,
+  .review-grid,
+  .journal-grid,
+  .process-grid,
+  .colophon-grid,
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery-form {
+    padding: 24px 20px;
+  }
+
+  .viewing-room-banner {
+    padding: 28px 22px;
+  }
+
+  .page-header-meta {
+    border-left: none;
+    border-top: 1px solid var(--border-brass);
+    padding-left: 0;
+    padding-top: 16px;
+  }
+}

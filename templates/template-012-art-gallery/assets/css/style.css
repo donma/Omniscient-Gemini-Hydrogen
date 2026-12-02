@@ -1,0 +1,1323 @@
+/* ==========================================================================
+   MOKU GALLERY 墨境當代藝廊 — T012 Art Gallery
+   Design System: Charcoal Gallery Gray + Gallery Brass + Left Vertical Rail
+   ========================================================================== */
+
+:root {
+  --bg-primary: #18181b;
+  --bg-elevated: #202024;
+  --bg-surface: #27272a;
+  --bg-surface-hover: #2e2e33;
+
+  --text-primary: #e4e4e7;
+  --text-secondary: #c4c4cc;
+  --text-muted: #9f9fa9;
+
+  --accent-brass: #d6b88d;
+  --accent-brass-light: #ebd3ae;
+  --accent-brass-dim: rgba(214, 184, 141, 0.14);
+
+  --border-subtle: rgba(228, 228, 231, 0.14);
+  --border-strong: rgba(228, 228, 231, 0.26);
+  --border-brass: rgba(214, 184, 141, 0.42);
+
+  --font-display: 'Cormorant Garamond', 'Noto Serif TC', Georgia, serif;
+  --font-serif-tc: 'Noto Serif TC', 'Cormorant Garamond', serif;
+  --font-sans: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  --rail-width: 240px;
+  --topbar-height: 64px;
+  --container-max: 1180px;
+  --transition-fast: 0.22s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --transition-slow: 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Reset & Base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+body.drawer-open {
+  overflow: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--transition-fast), border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-brass);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Skip Link */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 2000;
+  background: var(--accent-brass);
+  color: var(--bg-primary);
+  padding: 10px 18px;
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+/* Typography Helpers */
+.en-label {
+  font-family: var(--font-display);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--accent-brass);
+}
+
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent-brass);
+  margin-bottom: 12px;
+}
+
+.section-eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 24px;
+  height: 1px;
+  background-color: var(--accent-brass);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-serif-tc);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
+   Persistent Left Vertical Rail (Desktop)
+   ========================================================================== */
+.left-rail {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: var(--rail-width);
+  background-color: var(--bg-primary);
+  border-right: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 32px 24px 28px;
+  z-index: 900;
+  overflow-y: auto;
+}
+
+.rail-brand {
+  display: block;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.rail-brand-en {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--text-primary);
+  line-height: 1.1;
+}
+
+.rail-brand-tc {
+  display: block;
+  font-family: var(--font-serif-tc);
+  font-size: 0.8125rem;
+  letter-spacing: 0.22em;
+  color: var(--accent-brass);
+  margin-top: 6px;
+}
+
+.rail-nav {
+  flex: 1;
+  padding: 24px 0;
+}
+
+.rail-nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.rail-nav-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  font-size: 0.9375rem;
+  font-weight: 400;
+  color: var(--text-secondary);
+  border-left: 2px solid transparent;
+  transition: color var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.rail-nav-link:hover {
+  color: var(--text-primary);
+  background-color: var(--bg-elevated);
+  border-left-color: rgba(214, 184, 141, 0.5);
+}
+
+.rail-nav-link.is-active,
+.rail-nav-link[aria-current="page"] {
+  color: var(--accent-brass);
+  background-color: var(--bg-surface);
+  border-left-color: var(--accent-brass);
+  font-weight: 500;
+}
+
+.rail-nav-num {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
+}
+
+.rail-nav-link.is-active .rail-nav-num,
+.rail-nav-link[aria-current="page"] .rail-nav-num {
+  color: var(--accent-brass);
+}
+
+.rail-footer {
+  padding-top: 20px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.rail-cta {
+  display: block;
+  text-align: center;
+  padding: 10px 14px;
+  background-color: var(--accent-brass);
+  color: var(--bg-primary);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.rail-cta:hover {
+  background-color: var(--accent-brass-light);
+}
+
+.rail-meta {
+  font-size: 0.75rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Mobile Top Bar & Left Drawer
+   ========================================================================== */
+.mobile-topbar {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--topbar-height);
+  background-color: rgba(24, 24, 27, 0.96);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 0 20px;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 950;
+}
+
+.mobile-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.mobile-menu-toggle {
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+}
+
+.mobile-menu-toggle:hover {
+  border-color: var(--accent-brass);
+}
+
+.hamburger-line {
+  width: 18px;
+  height: 1.5px;
+  background-color: var(--text-primary);
+  display: block;
+}
+
+.mobile-brand {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--text-primary);
+}
+
+.mobile-book-link {
+  padding: 7px 14px;
+  background-color: var(--accent-brass);
+  color: var(--bg-primary);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(9, 9, 11, 0.78);
+  z-index: 990;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition-fast);
+}
+
+.drawer-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.mobile-drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 288px;
+  max-width: 84vw;
+  background-color: var(--bg-primary);
+  border-right: 1px solid var(--border-brass);
+  z-index: 1000;
+  transform: translateX(-100%);
+  transition: transform var(--transition-slow);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 24px 22px 28px;
+  overflow-y: auto;
+}
+
+.mobile-drawer.is-open {
+  transform: translateX(0);
+}
+
+.drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.drawer-close {
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.drawer-close:hover {
+  border-color: var(--accent-brass);
+  color: var(--accent-brass);
+}
+
+/* ==========================================================================
+   Main Content Shell (Offset by 240px Left Rail)
+   ========================================================================== */
+.gallery-main {
+  margin-left: var(--rail-width);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.gallery-content {
+  flex: 1;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 48px;
+}
+
+.section {
+  padding: 80px 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.section-surface {
+  background-color: var(--bg-elevated);
+}
+
+.section-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 44px;
+}
+
+.section-title {
+  font-size: clamp(1.75rem, 2.8vw, 2.35rem);
+  letter-spacing: 0.02em;
+}
+
+.section-desc {
+  max-width: 540px;
+  color: var(--text-secondary);
+  font-size: 0.96875rem;
+  margin-top: 10px;
+}
+
+/* Buttons */
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 26px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  transition: all var(--transition-fast);
+}
+
+.btn-primary {
+  background-color: var(--accent-brass);
+  color: var(--bg-primary);
+  font-weight: 600;
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-brass-light);
+}
+
+.btn-outline {
+  border: 1px solid var(--border-brass);
+  color: var(--text-primary);
+  background-color: transparent;
+}
+
+.btn-outline:hover {
+  background-color: var(--accent-brass-dim);
+  border-color: var(--accent-brass);
+  color: var(--accent-brass-light);
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9375rem;
+  color: var(--accent-brass);
+  border-bottom: 1px solid var(--border-brass);
+  padding-bottom: 3px;
+}
+
+.text-link:hover {
+  color: var(--accent-brass-light);
+  border-color: var(--accent-brass-light);
+}
+
+/* ==========================================================================
+   Curated Exhibition Plate Hero (Index)
+   ========================================================================== */
+.exhibition-plate-hero {
+  padding: 64px 0 72px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: radial-gradient(circle at 80% 20%, rgba(214, 184, 141, 0.07), transparent 55%);
+}
+
+.plate-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.plate-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 18px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--border-subtle);
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-brass);
+}
+
+.plate-title {
+  font-size: clamp(2.15rem, 3.8vw, 3.25rem);
+  line-height: 1.2;
+  margin-bottom: 14px;
+}
+
+.plate-subtitle-en {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-style: italic;
+  color: var(--text-secondary);
+  margin-bottom: 22px;
+}
+
+.plate-lead {
+  color: var(--text-secondary);
+  font-size: 1rem;
+  line-height: 1.85;
+  max-width: 54ch;
+}
+
+.plate-specs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.plate-spec-label {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
+  margin-bottom: 4px;
+}
+
+.plate-spec-value {
+  font-family: var(--font-serif-tc);
+  font-size: 0.9375rem;
+  color: var(--text-primary);
+}
+
+.plate-frame {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-brass);
+  padding: 18px;
+}
+
+.plate-frame-img-wrap {
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background-color: var(--bg-primary);
+}
+
+.plate-frame-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s ease;
+}
+
+.plate-frame:hover .plate-frame-img-wrap img {
+  transform: scale(1.03);
+}
+
+.plate-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding-top: 14px;
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+}
+
+.plate-caption-id {
+  font-family: var(--font-display);
+  letter-spacing: 0.12em;
+  color: var(--accent-brass);
+}
+
+/* ==========================================================================
+   Inner Page Header (Museum Catalogue Banner)
+   ========================================================================== */
+.page-header {
+  padding: 56px 0 48px;
+  border-bottom: 1px solid var(--border-subtle);
+  background-color: var(--bg-elevated);
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+}
+
+.breadcrumb a:hover {
+  color: var(--accent-brass);
+}
+
+.page-header-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 36px;
+  align-items: end;
+}
+
+.page-title {
+  font-size: clamp(2rem, 3.4vw, 2.85rem);
+  margin-bottom: 12px;
+}
+
+.page-lead {
+  color: var(--text-secondary);
+  font-size: 1rem;
+  max-width: 58ch;
+}
+
+.page-header-meta {
+  border-left: 1px solid var(--border-brass);
+  padding-left: 24px;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+.page-header-meta strong {
+  display: block;
+  color: var(--accent-brass);
+  font-family: var(--font-display);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 0.8125rem;
+  margin-bottom: 4px;
+}
+
+/* ==========================================================================
+   Museum Placard Annotated Artwork Grid (Portfolio)
+   ========================================================================== */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 36px;
+}
+
+.filter-btn {
+  padding: 8px 18px;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  transition: all var(--transition-fast);
+}
+
+.filter-btn:hover {
+  border-color: var(--border-brass);
+  color: var(--text-primary);
+}
+
+.filter-btn.is-active {
+  background-color: var(--accent-brass);
+  color: var(--bg-primary);
+  border-color: var(--accent-brass);
+  font-weight: 600;
+}
+
+.placard-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+
+.placard-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  transition: border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.placard-card:hover {
+  border-color: var(--border-brass);
+  transform: translateY(-3px);
+}
+
+.placard-media {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background-color: var(--bg-primary);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.placard-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.placard-card:hover .placard-media img {
+  transform: scale(1.04);
+}
+
+.placard-body {
+  padding: 22px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.placard-cat {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-brass);
+  margin-bottom: 10px;
+}
+
+.placard-status {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  padding: 2px 8px;
+  border: 1px solid var(--border-brass);
+  color: var(--accent-brass-light);
+}
+
+.placard-title {
+  font-size: 1.25rem;
+  margin-bottom: 4px;
+}
+
+.placard-artist {
+  font-size: 0.9375rem;
+  color: var(--text-secondary);
+  margin-bottom: 14px;
+}
+
+.placard-specs {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* ==========================================================================
+   Curatorial & Art Advisory Text Blocks (Services)
+   ========================================================================== */
+.advisory-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+}
+
+.advisory-block {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: border-color var(--transition-fast);
+}
+
+.advisory-block:hover {
+  border-color: var(--border-brass);
+}
+
+.advisory-num {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--accent-brass);
+  letter-spacing: 0.1em;
+  margin-bottom: 12px;
+}
+
+.advisory-title {
+  font-size: 1.375rem;
+  margin-bottom: 12px;
+}
+
+.advisory-desc {
+  color: var(--text-secondary);
+  font-size: 0.9375rem;
+  margin-bottom: 20px;
+}
+
+.advisory-list {
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 16px;
+  margin-bottom: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+.advisory-list li::before {
+  content: '— ';
+  color: var(--accent-brass);
+}
+
+/* ==========================================================================
+   Split Editorial / Viewing Room / Artist Roster
+   ========================================================================== */
+.split-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.framed-photo {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  padding: 14px;
+}
+
+.framed-photo img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.framed-photo figcaption {
+  padding-top: 12px;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  display: flex;
+  justify-content: space-between;
+}
+
+.roster-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.roster-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  padding: 26px;
+}
+
+.roster-role {
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-brass);
+  margin-bottom: 8px;
+}
+
+.roster-name {
+  font-size: 1.25rem;
+  margin-bottom: 10px;
+}
+
+.roster-bio {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   Viewing Room Callout Banner
+   ========================================================================== */
+.viewing-room-banner {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-brass);
+  padding: 44px;
+  display: grid;
+  grid-template-columns: 1.3fr 0.7fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.viewing-room-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+/* ==========================================================================
+   Process Timeline (典藏與策展流程)
+   ========================================================================== */
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.process-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  padding: 28px 24px;
+}
+
+.process-step {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  color: var(--accent-brass);
+  line-height: 1;
+  margin-bottom: 14px;
+}
+
+.process-title {
+  font-size: 1.1875rem;
+  margin-bottom: 10px;
+}
+
+.process-desc {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   Reviews / Collector Testimonials
+   ========================================================================== */
+.review-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+}
+
+.review-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.review-quote {
+  font-family: var(--font-serif-tc);
+  font-size: 1.0625rem;
+  line-height: 1.85;
+  color: var(--text-primary);
+  margin-bottom: 22px;
+}
+
+.review-author {
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+.review-rating {
+  color: var(--accent-brass);
+  letter-spacing: 0.1em;
+}
+
+/* ==========================================================================
+   FAQ Accordion
+   ========================================================================== */
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 860px;
+}
+
+.faq-item {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.faq-trigger {
+  width: 100%;
+  padding: 22px 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  text-align: left;
+  font-family: var(--font-serif-tc);
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.faq-trigger:hover {
+  color: var(--accent-brass-light);
+}
+
+.faq-icon {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  color: var(--accent-brass);
+  flex-shrink: 0;
+  transition: transform var(--transition-fast);
+}
+
+.faq-item.is-open .faq-icon {
+  transform: rotate(45deg);
+}
+
+.faq-panel {
+  display: none;
+  padding: 0 26px 24px;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 18px;
+}
+
+.faq-item.is-open .faq-panel {
+  display: block;
+}
+
+/* ==========================================================================
+   Booking & Contact Forms
+   ========================================================================== */
+.form-split {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 44px;
+  align-items: start;
+}
+
+.gallery-form {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  padding: 36px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group.full {
+  grid-column: 1 / -1;
+}
+
+.form-label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.form-control {
+  width: 100%;
+  padding: 12px 14px;
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-strong);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.9375rem;
+  transition: border-color var(--transition-fast);
+}
+
+.form-control::placeholder {
+  color: var(--text-muted);
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--accent-brass);
+}
+
+textarea.form-control {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.form-feedback {
+  display: none;
+  margin-top: 20px;
+  padding: 16px 20px;
+  background-color: rgba(214, 184, 141, 0.12);
+  border: 1px solid var(--accent-brass);
+  color: var(--accent-brass-light);
+  font-size: 0.9375rem;
+}
+
+.form-feedback.is-visible {
+  display: block;
+}
+
+.info-panel {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.info-item-label {
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-brass);
+  margin-bottom: 4px;
+}
+
+.info-item-val {
+  color: var(--text-secondary);
+  font-size: 0.9375rem;
+}
+
+/* ==========================================================================
+   Art Criticism / Journal & Article Detail
+   ========================================================================== */
+.journal-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.journal-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+}
+
+.journal-media {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.journal-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.journal-body {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.journal-meta {
+  font-size: 0.8125rem;
+  color: var(--accent-brass);
+  margin-bottom: 10px;
+}
+
+.journal-title {
+  font-size: 1.25rem;
+  margin-bottom: 10px;
+}
+
+.journal-excerpt {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin-bottom: 20px;
+}
+
+.article-body {
+  max-width: 780px;
+}
+
+.article-body p {
+  color: var(--text-secondary);
+  margin-bottom: 22px;
+  font-size: 1.03125rem;
+  line-height: 1.9;
+}
+
+.article-body h2 {
+  font-size: 1.55rem;
+  margin: 36px 0 14px;
+  color: var(--text-primary);
+}
+
+.article-blockquote {
+  border-left: 2px solid var(--accent-brass);
+  padding: 16px 24px;
+  background-color: var(--bg-surface);
+  margin: 28px 0;
+  font-family: var(--font-serif-tc);
+  font-size: 1.125rem;
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
+   Compact Left-Rail-Aligned Colophon Footer
+   ========================================================================== */
+.gallery-colophon {
+  background-color: var(--bg-primary);
+  border-top: 1px solid var(--border-subtle);
+  padding: 40px 0 36px;
+}
+
+.colophon-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 32px;
+  align-items: start;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.colophon-title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  letter-spacing: 0.14em;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.colophon-note {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  max-width: 44ch;
+}
+
+.colophon-heading {
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-brass);
+  margin-bottom: 10px;
+}
+
+.colophon-list {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.colophon-list a:hover {
+  color: var(--accent-brass);
+}
+
+.colophon-bottom {
+  padding-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}

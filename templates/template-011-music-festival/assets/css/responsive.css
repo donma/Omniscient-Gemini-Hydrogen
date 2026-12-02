@@ -1,0 +1,65 @@
+/* ==========================================================================
+   PULSAR 脈衝星音樂祭 — Responsive Stylesheet (T011)
+   ========================================================================== */
+
+@media (max-width: 1240px) {
+  .desktop-nav {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 1024px) {
+  .hero-grid,
+  .split-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .poster-grid,
+  .cards-grid-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .stats-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .section {
+    padding: 64px 0;
+  }
+
+  .poster-grid,
+  .cards-grid-3,
+  .cards-grid-2,
+  .form-grid,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .countdown-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .nav-ticket-btn {
+    display: none;
+  }
+
+  .sticky-pass-bar {
+    border-radius: var(--radius-md);
+    padding: 12px 14px;
+  }
+
+  .sticky-pass-info span {
+    display: none;
+  }
+}

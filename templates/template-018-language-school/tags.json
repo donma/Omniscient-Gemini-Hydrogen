@@ -1,0 +1,29 @@
+{
+  "id": "template-018",
+  "name": "Language School",
+  "industryCategory": "教育課程",
+  "industry": ["語言學院", "雅思補習班", "日語檢定", "商務英語培訓"],
+  "colors": ["淺色底", "教育皇家藍", "陽光黃", "深岩灰字色"],
+  "backgroundMode": "light",
+  "features": [
+    "Pricing-first 三階學費比較表",
+    "互動式語言程度分級選擇器",
+    "單期/雙期學費切換",
+    "IELTS/JLPT 成績跨越卡片",
+    "免費程度測驗預約按鈕",
+    "右側滑出抽屜選單",
+    "FAQ 手風琴",
+    "表單假送出",
+    "強 SEO",
+    "Organization Schema",
+    "Article Schema",
+    "圖片豐富"
+  ],
+  "layout": ["Pricing-first 方案導向型", "分級互動 Hero", "四校區頁尾"],
+  "pages": 12,
+  "hasZip": false,
+  "hasPrompt": true,
+  "hasPreview": true,
+  "imageRich": true,
+  "status": "candidate"
+}

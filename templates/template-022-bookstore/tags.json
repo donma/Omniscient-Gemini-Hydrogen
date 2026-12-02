@@ -1,0 +1,29 @@
+{
+  "id": "template-022",
+  "name": "Bookstore",
+  "industryCategory": "地方品牌",
+  "industry": ["獨立書店", "閱讀沙龍", "獨立出版與小誌"],
+  "colors": ["淺色底", "暖紙米白", "胡桃木棕", "閱讀紙感"],
+  "backgroundMode": "light",
+  "features": [
+    "閱讀室開放狀態導覽列",
+    "Knowledge Hub 館藏檢索與主題篩選",
+    "六大知識主題書架索引",
+    "三階段策展導讀書單",
+    "作者沙龍與 Zine 典藏卡片",
+    "圖書館索引卡頁尾",
+    "FAQ 手風琴",
+    "表單假送出",
+    "Google Map 嵌入",
+    "強 SEO",
+    "LocalBusiness (BookStore) Schema",
+    "Article Schema"
+  ],
+  "layout": ["Knowledge Hub 知識中心型", "右側行動版抽屜選單", "地方文化品牌站"],
+  "pages": 12,
+  "hasZip": false,
+  "hasPrompt": true,
+  "hasPreview": true,
+  "imageRich": true,
+  "status": "candidate"
+}

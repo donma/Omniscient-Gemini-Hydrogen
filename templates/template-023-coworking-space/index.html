@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GRIDBASE 格矩共創｜台北信義區瑞士網格共享辦公空間</title>
+  <meta name="description" content="GRIDBASE 格矩共創位於台北捷運市政府站 2 號出口步行 3 分鐘，提供 1Gbps 雙線對稱光纖、12 間聲學隔音電話亭、4K 視訊會議室與彈性團隊辦公室。立即預約免費體驗日。">
+  <meta property="og:title" content="GRIDBASE 格矩共創｜台北信義區瑞士網格共享辦公空間">
+  <meta property="og:description" content="高採光建築感共享空間、千兆光纖與新創社群據點，預約免費 Day Pass 親自體驗。">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "GRIDBASE 格矩共創空間",
+    "description": "台北信義區瑞士網格現代共享辦公空間，提供流動座位、專屬桌位、獨立辦公室與百人展演廳。",
+    "image": "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80",
+    "telephone": "+886-2-2765-8800",
+    "email": "hello@gridbase.tw",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "基隆路一段 200 號 12 樓",
+      "addressLocality": "信義區",
+      "addressRegion": "台北市",
+      "postalCode": "110",
+      "addressCountry": "TW"
+    },
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "opens": "08:30",
+        "closes": "20:00"
+      }
+    ],
+    "priceRange": "NT$ 650 - NT$ 42,000"
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-logo" aria-label="GRIDBASE 格矩共創首頁">
+        <span class="brand-mark">GB</span>
+        <span class="brand-text">
+          <span class="brand-name">GRIDBASE</span>
+          <span class="brand-sub">格矩共創空間</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="主導覽列">
+        <a href="index.html" class="active">首頁</a>
+        <a href="about.html">空間理念</a>
+        <a href="services.html">座位方案</a>
+        <a href="service-detail.html">方案詳情</a>
+        <a href="portfolio.html">進駐團隊</a>
+        <a href="reviews.html">會員評價</a>
+        <a href="faq.html">常見問題</a>
+        <a href="booking.html">預約參觀</a>
+        <a href="process.html">入駐流程</a>
+        <a href="blog.html">社群誌</a>
+        <a href="contact.html">聯絡我們</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="booking.html" class="btn btn-primary nav-daypass-cta">免費體驗日</a>
+        <button type="button" class="hamburger-btn" id="hamburgerBtn" aria-label="開啟導覽選單" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="mobile-drawer" id="mobileDrawer" aria-hidden="true" aria-label="行動版導覽抽屜">
+    <div class="drawer-header">
+      <span class="brand-name">GRIDBASE 格矩共創</span>
+      <button type="button" class="drawer-close" id="drawerClose" aria-label="關閉選單">✕</button>
+    </div>
+    <nav class="drawer-nav">
+      <a href="index.html" class="active">首頁</a>
+      <a href="about.html">空間理念</a>
+      <a href="services.html">座位方案</a>
+      <a href="service-detail.html">方案詳情</a>
+      <a href="portfolio.html">進駐團隊</a>
+      <a href="reviews.html">會員評價</a>
+      <a href="faq.html">常見問題</a>
+      <a href="booking.html">預約參觀</a>
+      <a href="process.html">入駐流程</a>
+      <a href="blog.html">社群誌</a>
+      <a href="contact.html">聯絡我們</a>
+    </nav>
+    <div class="drawer-footer">
+      <a href="booking.html" class="btn btn-primary">預約免費體驗日</a>
+      <p>捷運市政府站 2 號出口步行 3 分鐘<br>台北市信義區基隆路一段 200 號 12 樓</p>
+    </div>
+  </aside>
+
+  <main>
+    <!-- Architectural Daylight Bento Stats Hero -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="hero-bento-grid">
+          <div class="hero-main-card">
+            <div>
+              <span class="swiss-kicker">TAIPEI XINYI · MRT 市政府站 3 分鐘</span>
+              <h1>專為高效團隊打造的<br><span class="accent-text">瑞士網格</span>採光共享空間</h1>
+              <p class="hero-lead">以建築級自然採光、1Gbps 雙線對稱光纖與 12 間聲學隔音電話亭為核心，為遠距工作者與成長型新創打造零干擾的日常辦公節奏。</p>
+              <div class="hero-cta-row">
+                <a href="booking.html" class="btn btn-primary">預約免費體驗日（Day Pass）</a>
+                <a href="services.html" class="btn btn-outline">瀏覽座位與團隊方案</a>
+              </div>
+            </div>
+            <div class="hero-metrics-strip">
+              <div class="hero-metric-item">
+                <div class="hero-metric-val">1<span>Gbps</span></div>
+                <div class="hero-metric-label">雙線備援對稱光纖</div>
+              </div>
+              <div class="hero-metric-item">
+                <div class="hero-metric-val">12<span>間</span></div>
+                <div class="hero-metric-label">STC-42 隔音電話亭</div>
+              </div>
+              <div class="hero-metric-item">
+                <div class="hero-metric-val">820<span>坪</span></div>
+                <div class="hero-metric-label">整層三面採光空間</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-visual-stack">
+            <div class="hero-photo-card">
+              <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80" alt="GRIDBASE 格矩共創開放式高採光辦公空間與幾何天花板">
+              <span class="hero-photo-badge">12F 開放共創大廳 · 4500K 晝光色溫</span>
+            </div>
+            <div class="hero-mini-stats">
+              <div class="hero-mini-card cobalt">
+                <div class="mini-num">24 / 7</div>
+                <div class="mini-label">專屬會員 NFC 全天候門禁</div>
+              </div>
+              <div class="hero-mini-card">
+                <div class="mini-num">98.4%</div>
+                <div class="mini-label">進駐新創年度續約率</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Light Bento Grid Amenity Modules -->
+    <section class="section-block alt-gray">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header-text">
+            <span class="swiss-kicker">SPACE AMENITIES · 模組化空間設施</span>
+            <h2>為專注與協作精算的 Bento 設施矩陣</h2>
+            <p>每一平方公尺都依工作節奏配置：高頻寬網路骨幹、隨時可進駐的隔音電話亭、透明點數制會議室與精品咖啡吧。</p>
+          </div>
+          <a href="service-detail.html" class="btn btn-outline">查看完整設施規格</a>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card bento-span-6">
+            <div>
+              <span class="bento-tag">01 · ENTERPRISE NETWORK</span>
+              <h3>1Gbps 雙線對稱光纖 × Wi-Fi 6E 全區覆蓋</h3>
+              <p>中華電信與遠傳企業專線雙路由自動備援，平均延遲低於 4ms，確保跨國視訊、大型 Git 同步與雲端渲染穩定不中斷。</p>
+            </div>
+            <div class="bento-img-wrap">
+              <img src="https://images.unsplash.com/photo-1527192491265-7e15c55b1ed2?auto=format&fit=crop&w=1200&q=80" alt="配備高速網路與人體工學座椅的北歐簡約共享辦公桌">
+            </div>
+          </article>
+
+          <article class="bento-card bento-span-3">
+            <div>
+              <span class="bento-tag">02 · ACOUSTIC BOOTHS</span>
+              <h3>12 間聲學隔音電話亭</h3>
+              <p>採用 STC-42 吸音結構與靜音換氣系統，搭配人體工學高腳桌與補光燈，隨時展開保密視訊會議。</p>
+            </div>
+            <div class="bento-stat-big">STC-<span>42</span></div>
+          </article>
+
+          <article class="bento-card bento-span-3">
+            <div>
+              <span class="bento-tag">03 · MEETING CREDITS</span>
+              <h3>8 間 4K 視訊會議室</h3>
+              <p>4 人至 18 人彈性規格，每月自動配發會議室點數，手機 App 一鍵預約並連動電子門牌。</p>
+            </div>
+            <div class="bento-stat-big">8<span>間</span></div>
+          </article>
+
+          <article class="bento-card bento-span-4">
+            <div>
+              <span class="bento-tag">04 · PRIVATE SUITES</span>
+              <h3>4–20 人極簡玻璃獨立辦公室</h3>
+              <p>雙層隔音玻璃搭配可調式百葉，兼具企業隱私與通透採光，支持客製門禁與企業識別標誌。</p>
+            </div>
+            <div class="bento-img-wrap">
+              <img src="https://images.unsplash.com/photo-1577412647305-991150c7d163?auto=format&fit=crop&w=1200&q=80" alt="透明玻璃隔間會議室與木質會議長桌">
+            </div>
+          </article>
+
+          <article class="bento-card bento-span-4">
+            <div>
+              <span class="bento-tag">05 · COFFEE & PANTRY</span>
+              <h3>每日現磨精品咖啡與氣泡水吧</h3>
+              <p>與台北在地烘焙廠合作提供中深焙配方豆，並備有氣泡水機、燕麥奶與下午茶點心區。</p>
+            </div>
+            <div class="bento-img-wrap">
+              <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1200&q=80" alt="極簡明亮的休憩交誼區與採光廊道">
+            </div>
+          </article>
+
+          <article class="bento-card bento-span-4">
+            <div>
+              <span class="bento-tag">06 · EVENT HALL</span>
+              <h3>百人階梯展演廳與 Demo Day 場域</h3>
+              <p>配備 200 吋雷射投影與無線麥克風陣列，週五固定舉辦產品發表、設計沙龍與創投交流。</p>
+            </div>
+            <div class="bento-img-wrap">
+              <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1200&q=80" alt="跨領域團隊圍坐長桌進行產品設計與討論">
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Membership Plans Preview -->
+    <section class="section-block">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header-text">
+            <span class="swiss-kicker">MEMBERSHIP PLANS · 透明彈性方案</span>
+            <h2>隨團隊階段自由擴充的席次方案</h2>
+            <p>無隱藏水電或管理費，所有方案皆含高速光纖、咖啡吧無限暢飲、列印額度與會員社群活動。</p>
+          </div>
+          <a href="services.html" class="btn btn-outline">比較所有方案</a>
+        </div>
+
+        <div class="plans-grid">
+          <article class="plan-card">
+            <div>
+              <span class="plan-badge">HOT DESK · 流動自由座</span>
+              <h3>自由創作者首選</h3>
+              <div class="plan-price">NT$ 5,800 <small>/ 月</small></div>
+              <p>自由使用 12F 開放區所有採光座位與交誼吧台，適合遠距工作者與顧問。</p>
+              <ul class="plan-features">
+                <li>平日 08:30–20:00 自由進出（可加購 24/7）</li>
+                <li>每月 4 小時會議室點數</li>
+                <li>隔音電話亭免費無限使用</li>
+                <li>每月 100 張黑白／20 張彩色列印</li>
+              </ul>
+            </div>
+            <a href="booking.html" class="btn btn-outline">預約體驗自由座</a>
+          </article>
+
+          <article class="plan-card featured">
+            <div>
+              <span class="plan-badge">DEDICATED DESK · 專屬固定桌</span>
+              <h3>長期專注與設備配置</h3>
+              <div class="plan-price">NT$ 8,900 <small>/ 月</small></div>
+              <p>擁有個人 140cm 寬幅電動升降桌與專屬上鎖邊櫃，外接螢幕可直接常駐。</p>
+              <ul class="plan-features">
+                <li>24/7 全天候 NFC 門禁自由進出</li>
+                <li>每月 8 小時會議室點數</li>
+                <li>個人專屬上鎖置物櫃與郵件代收</li>
+                <li>可加購公司商業登記地址服務</li>
+              </ul>
+            </div>
+            <a href="booking.html" class="btn btn-primary">預約參觀固定桌</a>
+          </article>
+
+          <article class="plan-card">
+            <div>
+              <span class="plan-badge">PRIVATE OFFICE · 獨立辦公室</span>
+              <h3>4–20 人新創與企業分部</h3>
+              <div class="plan-price">NT$ 36,000 <small>起 / 月</small></div>
+              <p>獨立隔音玻璃辦公室，完整承接公司登記、團隊協作與快速擴編需求。</p>
+              <ul class="plan-features">
+                <li>24/7 全天候獨立門禁與客製品牌識別</li>
+                <li>每月 20 小時會議室點數與 VIP 展演折扣</li>
+                <li>免費提供公司商業登記與信件包裹代收</li>
+                <li>專人每日清潔與 IT 網路支援</li>
+              </ul>
+            </div>
+            <a href="booking.html" class="btn btn-dark">洽詢團隊辦公室</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Resident Startup Teams -->
+    <section class="section-block alt-gray">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header-text">
+            <span class="swiss-kicker">RESIDENT TEAMS · 進駐新創聚落</span>
+            <h2>與 45+ 支產品開發、設計與科技團隊並肩工作</h2>
+            <p>從 AI 模型工程團隊到永續建築事務所，在 GRIDBASE 的每週咖啡時間都能遇見潛在合作夥伴。</p>
+          </div>
+          <a href="portfolio.html" class="btn btn-outline">探索所有進駐團隊</a>
+        </div>
+
+        <div class="cards-3col">
+          <article class="swiss-card">
+            <div class="swiss-card-img">
+              <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=1200&q=80" alt="Kinetix AI 團隊於木質會議桌進行產品架構討論">
+            </div>
+            <div class="swiss-card-body">
+              <span class="swiss-card-meta">AI INFRASTRUCTURE · 14 人團隊</span>
+              <h3>Kinetix Labs 動能智算</h3>
+              <p>專注企業級 RAG 檢索引擎與模型微調平台，於本空間完成 Pre-A 輪募資與產品發表會。</p>
+              <div class="swiss-card-footer">
+                <span>進駐 18 個月</span>
+                <a href="portfolio.html">團隊故事 →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="swiss-card">
+            <div class="swiss-card-img">
+              <img src="https://images.unsplash.com/photo-1577412647305-991150c7d163?auto=format&fit=crop&w=1200&q=80" alt="Nordform 建築設計團隊的透明玻璃工作室">
+            </div>
+            <div class="swiss-card-body">
+              <span class="swiss-card-meta">ARCHITECTURE · 8 人團隊</span>
+              <h3>Nordform 諾德空間設計</h3>
+              <p>擅長低碳木構與商業空間策展，善用空間內 4K 大螢幕會議室向跨國業主提案。</p>
+              <div class="swiss-card-footer">
+                <span>進駐 2 年</span>
+                <a href="portfolio.html">團隊故事 →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="swiss-card">
+            <div class="swiss-card-img">
+              <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1200&q=80" alt="PayPulse 金融科技團隊在共創長桌協作開發">
+            </div>
+            <div class="swiss-card-body">
+              <span class="swiss-card-meta">FINTECH · 12 人團隊</span>
+              <h3>PayPulse 跨境金流科技</h3>
+              <p>為亞太中小企業提供即時多幣別結算 API，從 4 人獨立間一路擴編至 12 人海景套房。</p>
+              <div class="swiss-card-footer">
+                <span>進駐 14 個月</span>
+                <a href="portfolio.html">團隊故事 →</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Community Journal Preview -->
+    <section class="section-block">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header-text">
+            <span class="swiss-kicker">COMMUNITY JOURNAL · 社群誌與活動</span>
+            <h2>空間設計思考與每週創業者對談</h2>
+          </div>
+          <a href="blog.html" class="btn btn-outline">閱讀所有文章</a>
+        </div>
+
+        <div class="cards-2col">
+          <article class="swiss-card">
+            <div class="swiss-card-body">
+              <span class="swiss-card-meta">WORKPLACE DESIGN · 2026.11.24</span>
+              <h3>為什麼 4500K 晝光色溫與 STC-42 隔音亭能提升 32% 深度專注時數？</h3>
+              <p>解析 GRIDBASE 如何以瑞士網格比例規劃動線、控制室內殘響時間（RT60 &lt; 0.5 秒），讓開放辦公區不再吵雜。</p>
+              <div class="swiss-card-footer">
+                <span>閱讀時間 5 分鐘</span>
+                <a href="blog-detail.html">閱讀全文 →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="swiss-card">
+            <div class="swiss-card-body">
+              <span class="swiss-card-meta">COMMUNITY EVENT · 2026.11.18</span>
+              <h3>12 月信義創業者週五沙龍：SaaS 團隊如何從 0 到 100 萬美元 ARR</h3>
+              <p>邀請三位進駐創辦人分享跨境定價策略、早期客戶開發與混合辦公文化建置實務。</p>
+              <div class="swiss-card-footer">
+                <span>會員免費報名</span>
+                <a href="blog-detail.html">閱讀全文 →</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Clean Swiss 4-Column MRT-Access Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>GRIDBASE 格矩共創</h4>
+          <p>以瑞士網格秩序與建築採光打造的現代共享辦公空間，讓獨立工作者與成長型團隊專注創造價值。</p>
+          <div class="mrt-pill">
+            <span class="mrt-dot"></span>
+            捷運市政府站 2 號出口步行 3 分鐘
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>空間導覽</h4>
+          <ul>
+            <li><a href="about.html">空間理念與建築特色</a></li>
+            <li><a href="portfolio.html">進駐新創團隊聚落</a></li>
+            <li><a href="reviews.html">真實會員口碑評價</a></li>
+            <li><a href="blog.html">社群誌與活動行事曆</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>方案與入駐</h4>
+          <ul>
+            <li><a href="services.html">座位與辦公室方案</a></li>
+            <li><a href="service-detail.html">設備規格與點數制度</a></li>
+            <li><a href="process.html">四步驟快速入駐流程</a></li>
+            <li><a href="faq.html">常見問題與規範</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>交通與聯絡</h4>
+          <p>台北市信義區基隆路一段 200 號 12 樓</p>
+          <p>週一至週五 08:30 – 20:00（會員 24/7 通行）</p>
+          <p>電話：(02) 2765-8800</p>
+          <p>信箱：hello@gridbase.tw</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 GRIDBASE 格矩共創空間. All rights reserved.</span>
+        <span>Swiss Grid Architecture · Taipei Xinyi</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="floating-bar">
+    <a href="booking.html" class="btn btn-primary">免費體驗日</a>
+    <button type="button" class="back-top-btn" id="backTopBtn" aria-label="回到頁面頂部">↑</button>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

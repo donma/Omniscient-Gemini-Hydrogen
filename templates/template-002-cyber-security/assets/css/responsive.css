@@ -1,0 +1,77 @@
+/* ==========================================================================
+   Responsive Rules — Template T002 Cyber Security
+   ========================================================================== */
+
+@media (max-width: 1200px) {
+  .soc-status-badge {
+    display: none;
+  }
+}
+
+@media (max-width: 1120px) {
+  .main-nav {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  .soc-status-badge {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 980px) {
+  .hero-grid,
+  .split-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .section {
+    padding-block: 60px;
+  }
+
+  .soc-status-badge {
+    display: none;
+  }
+
+  .grid-2,
+  .grid-3,
+  .grid-4,
+  .form-grid,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hud-kpis {
+    grid-template-columns: 1fr;
+  }
+
+  .hud-kpi {
+    border-right: none;
+    border-bottom: 1px solid var(--grid-line);
+  }
+
+  .hud-kpi:last-child {
+    border-bottom: none;
+  }
+
+  .cta-banner {
+    padding: 24px;
+  }
+}

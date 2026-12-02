@@ -1,0 +1,28 @@
+{
+  "id": "template-017",
+  "name": "Organic Grocery",
+  "industryCategory": "零售商品",
+  "industry": ["有機市集", "小農生鮮", "蔬菜箱訂閱", "無毒農產"],
+  "colors": ["淺色底", "有機淺綠", "牛皮紙奶油", "森林綠", "豐收琥珀橘"],
+  "backgroundMode": "light",
+  "features": [
+    "市集頂部快速分類條",
+    "分類膠囊即時篩選",
+    "產地履歷標籤網格",
+    "合作小農與果園名錄",
+    "每週鮮採箱訂閱表單",
+    "FAQ 手風琴",
+    "表單假送出",
+    "強 SEO",
+    "GroceryStore Schema",
+    "Article Schema",
+    "圖片豐富"
+  ],
+  "layout": ["商品型 Grid Catalog", "產地履歷目錄", "有機零售品牌站"],
+  "pages": 12,
+  "hasZip": false,
+  "hasPrompt": true,
+  "hasPreview": true,
+  "imageRich": true,
+  "status": "candidate"
+}

@@ -1,0 +1,96 @@
+/* ==========================================================================
+   Template 006: AI SaaS (NexFlow AI) — Responsive Breakpoints
+   ========================================================================== */
+
+@media (max-width: 1080px) {
+  .nav-links,
+  .nav-actions .btn-glass {
+    display: none;
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+
+  .page-hero-card {
+    grid-template-columns: 1fr;
+    padding: 32px;
+  }
+
+  .footer-sitemap {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .console-body {
+    grid-template-columns: 1fr;
+  }
+
+  .span-8,
+  .span-7,
+  .span-6,
+  .span-5,
+  .span-4,
+  .span-3 {
+    grid-column: span 12;
+  }
+}
+
+@media (max-width: 640px) {
+  .site-header {
+    top: 12px;
+    padding: 0 12px;
+  }
+
+  .pill-navbar {
+    padding: 8px 12px 8px 16px;
+  }
+
+  .nav-actions .btn-primary {
+    padding: 8px 14px;
+    font-size: 0.8125rem;
+  }
+
+  .hero-section {
+    padding: 120px 0 64px;
+  }
+
+  .page-hero {
+    padding: 118px 0 42px;
+  }
+
+  .page-hero-card {
+    padding: 24px;
+  }
+
+  .section-block {
+    padding: 56px 0;
+  }
+
+  .bento-card {
+    padding: 22px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-newsletter {
+    padding: 24px;
+  }
+
+  .newsletter-form {
+    width: 100%;
+  }
+
+  .newsletter-form input {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .footer-sitemap {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}

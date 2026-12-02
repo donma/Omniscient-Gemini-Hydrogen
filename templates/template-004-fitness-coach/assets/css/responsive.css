@@ -1,0 +1,71 @@
+/* ==========================================================================
+   VOLTIX 伏特力體能研所｜Responsive Stylesheet
+   ========================================================================== */
+
+@media (max-width: 1200px) {
+  .nav-desktop {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 980px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .hero-content {
+    padding: 56px 0 40px;
+  }
+
+  .hero-visual {
+    clip-path: none;
+    min-height: 360px;
+    margin: 0 -24px;
+  }
+
+  .page-hero-grid,
+  .split-block,
+  .program-grid,
+  .coach-grid,
+  .milestone-grid,
+  .cards-3,
+  .cards-2,
+  .footer-row-top {
+    grid-template-columns: 1fr;
+  }
+
+  .page-hero-media {
+    clip-path: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .section {
+    padding: 60px 0;
+  }
+
+  .hero-kpi-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-panel {
+    padding: 24px 18px;
+  }
+
+  .footer-schedule-table {
+    grid-template-columns: 1fr;
+  }
+
+  .cta-banner {
+    padding: 48px 0;
+  }
+}

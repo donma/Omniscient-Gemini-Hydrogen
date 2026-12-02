@@ -1,0 +1,104 @@
+/* ==========================================================================
+   T010 Architecture Dark — Responsive Breakpoints
+   ========================================================================== */
+
+@media (max-width: 1280px) {
+  .header-coord {
+    display: none;
+  }
+  .header-right {
+    display: none;
+  }
+  .nav-link {
+    padding: 8px 8px;
+    font-size: 0.79rem;
+  }
+}
+
+@media (max-width: 1120px) {
+  .mobile-menu-toggle {
+    display: inline-flex;
+  }
+  .main-nav {
+    display: none;
+  }
+  .header-left {
+    border-right: none;
+    width: 100%;
+    justify-content: space-between;
+    padding: 0 20px;
+  }
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+  .hero-main {
+    border-right: none;
+    border-bottom: 1px solid var(--rule-light);
+    padding: 48px 28px;
+  }
+  .case-index-layout {
+    grid-template-columns: 1fr;
+  }
+  .case-preview-panel {
+    position: static;
+    order: -1;
+  }
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .section {
+    padding: 64px 0;
+  }
+  .page-header-grid,
+  .grid-2,
+  .grid-3,
+  .grid-4 {
+    grid-template-columns: 1fr;
+  }
+  .case-row {
+    grid-template-columns: 48px 1fr 80px 28px;
+  }
+  .case-type,
+  .case-year {
+    display: none;
+  }
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding: 0 20px;
+  }
+  .project-counter {
+    display: none;
+  }
+  .hero-main {
+    padding: 36px 20px;
+  }
+  .hero-blueprint-plate {
+    padding: 20px;
+  }
+  .hero-metrics {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .section-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .arch-form {
+    padding: 24px 20px;
+  }
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .faq-panel {
+    padding-left: 12px;
+  }
+}

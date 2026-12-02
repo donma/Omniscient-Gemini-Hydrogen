@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>4 週企業 AI 導入流程｜NexFlow AI 智流雲</title>
+  <meta name="description" content="從 Day 1 需求盤點、Week 1 沙盒串接、Week 2 護欄與 RAG 調校到 Week 4 正式上線，NexFlow AI 陪跑團隊確保每一步可控可衡量。">
+  <meta property="og:title" content="4 週企業 AI 導入流程｜NexFlow AI 智流雲">
+  <meta property="og:description" content="標準化、低風險的 4 週企業級 AI 工作流導入方法論。">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_TW">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="pill-navbar" aria-label="主導覽列">
+      <a href="index.html" class="brand-logo">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></span>
+        <span>NexFlow AI</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">首頁</a></li>
+        <li><a href="services.html" class="nav-link">解決方案</a></li>
+        <li><a href="portfolio.html" class="nav-link">客戶案例</a></li>
+        <li><a href="process.html" class="nav-link active">導入流程</a></li>
+        <li><a href="blog.html" class="nav-link">技術專欄</a></li>
+        <li><a href="about.html" class="nav-link">關於團隊</a></li>
+        <li class="nav-dropdown">
+          <a href="service-detail.html" class="nav-link">探索更多 ▾</a>
+          <ul class="nav-dropdown-menu">
+            <li><a href="service-detail.html">方案詳情</a></li>
+            <li><a href="reviews.html">客戶見證</a></li>
+            <li><a href="faq.html">常見問題</a></li>
+            <li><a href="blog-detail.html">專欄文章</a></li>
+            <li><a href="contact.html">聯絡我們</a></li>
+          </ul>
+        </li>
+      </ul>
+      <div class="nav-actions">
+        <a href="contact.html" class="btn-pill btn-glass btn-sm">聯絡我們</a>
+        <a href="booking.html" class="btn-pill btn-primary btn-sm">預約 Demo</a>
+        <button id="mobileMenuBtn" class="mobile-menu-btn" aria-label="開啟選單" aria-expanded="false" aria-controls="mobileDrawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <div id="drawerBackdrop" class="drawer-backdrop"></div>
+  <aside id="mobileDrawer" class="mobile-drawer" aria-label="行動版導覽選單">
+    <div class="drawer-header">
+      <span class="brand-logo">NexFlow AI 導覽</span>
+      <button id="drawerCloseBtn" class="drawer-close" aria-label="關閉選單">✕</button>
+    </div>
+    <ul class="drawer-nav">
+      <li><a href="index.html">首頁</a></li>
+      <li><a href="about.html">關於團隊</a></li>
+      <li><a href="services.html">解決方案</a></li>
+      <li><a href="service-detail.html">方案詳情</a></li>
+      <li><a href="portfolio.html">客戶案例</a></li>
+      <li><a href="reviews.html">客戶見證</a></li>
+      <li><a href="process.html" class="active">導入流程</a></li>
+      <li><a href="faq.html">常見問題</a></li>
+      <li><a href="blog.html">技術專欄</a></li>
+      <li><a href="blog-detail.html">專欄文章</a></li>
+      <li><a href="booking.html">預約 Demo</a></li>
+      <li><a href="contact.html">聯絡我們</a></li>
+    </ul>
+    <a href="booking.html" class="btn-pill btn-primary" style="width:100%; margin-top:auto;">立即預約企業 Demo</a>
+  </aside>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="page-hero-card">
+          <div>
+            <span class="eyebrow-pill">4-Week Enterprise Onboarding</span>
+            <h1>從概念驗證到正式上線的 <span class="text-gradient">4 週標準導入流程</span></h1>
+            <p>不需要漫長的半年顧問期。NexFlow 解決方案架構師與貴公司工程團隊並肩作戰，四週內交付可量化的自動化工作流。</p>
+          </div>
+          <div class="hero-stat-stack">
+            <div class="hero-stat-pill"><span>平均上線週期</span><strong>28 天</strong></div>
+            <div class="hero-stat-pill"><span>PoC 成功轉正率</span><strong>94%</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <div class="container">
+        <div class="bento-grid">
+          <article class="bento-card span-6">
+            <span class="eyebrow-pill">Phase 01 · Day 1–5</span>
+            <h3 style="margin-top:14px;">場景盤點與資安架構定案</h3>
+            <p>釐清最高 ROI 的重複性流程（如客服分流、文件審核），確定資料來源權限（RBAC）、PII 遮罩規則與雲端/VPC 部署拓撲。</p>
+            <div class="tag-row">
+              <span class="tech-tag">交付物：架構設計書</span>
+              <span class="tech-tag">資安合規檢核表</span>
+            </div>
+          </article>
+
+          <article class="bento-card span-6">
+            <span class="eyebrow-pill">Phase 02 · Week 2</span>
+            <h3 style="margin-top:14px;">沙盒環境建置與資料管線串接</h3>
+            <p>透過 NexFlow 預建連接器串接 Notion、Confluence、ERP 或資料庫，建立 Hybrid RAG 向量與關鍵字混合索引。</p>
+            <div class="tag-row">
+              <span class="tech-tag">交付物：可測試沙盒 API</span>
+              <span class="tech-tag">自動化文件同步</span>
+            </div>
+          </article>
+
+          <article class="bento-card span-6">
+            <span class="eyebrow-pill">Phase 03 · Week 3</span>
+            <h3 style="margin-top:14px;">黃金測試集評測與護欄調校</h3>
+            <p>導入 100+ 題真實業務測試集進行 LLMOps 自動評測，調校動態模型路由閾值與幻覺攔截嚴格度，確保準確率 > 98%。</p>
+            <div class="tag-row">
+              <span class="tech-tag">交付物：Eval 基準報告</span>
+              <span class="tech-tag">Token 成本優化</span>
+            </div>
+          </article>
+
+          <article class="bento-card span-6">
+            <span class="eyebrow-pill">Phase 04 · Week 4</span>
+            <h3 style="margin-top:14px;">灰度發布與 SRE 全鏈路監控</h3>
+            <p>開啟 10% 流量灰度測試並串接 OpenTelemetry 至現有監控看板，完成團隊內訓後正式全量上線，提供 99.99% SLA 護航。</p>
+            <div class="tag-row">
+              <span class="tech-tag">交付物：正式環境上線</span>
+              <span class="tech-tag">團隊操作工作坊</span>
+            </div>
+          </article>
+
+          <div class="bento-card span-12" style="display:grid; grid-template-columns:1.2fr 0.8fr; gap:28px; align-items:center;">
+            <div>
+              <span class="tech-tag">專屬架構師陪跑</span>
+              <h3 style="margin-top:12px; font-size:1.5rem;">想先針對貴公司的資料進行 30 分鐘技術評估？</h3>
+              <p style="margin-bottom:20px;">立即預約與 NexFlow AI 解決方案架構師對談，我們將為您規劃專屬的 4 週導入路線圖。</p>
+              <a href="booking.html#demo-form" class="btn-pill btn-primary">預約導入評估會議</a>
+            </div>
+            <div class="bento-media" style="margin-top:0;">
+              <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=1200&q=80" alt="NexFlow AI 架構師團隊進行導入規劃" loading="lazy">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-newsletter">
+        <div>
+          <h3 style="font-size:1.35rem; font-weight:700; margin-bottom:6px;">訂閱 AI 工程與自動化雙週報</h3>
+          <p style="color:var(--text-secondary); font-size:0.92rem;">每兩週精選 Hybrid RAG 實戰架構、Token 成本優化與台灣企業導入案例。</p>
+        </div>
+        <form class="newsletter-form">
+          <input type="email" placeholder="輸入您的企業信箱..." required aria-label="電子報訂閱信箱">
+          <button type="submit" class="btn-pill btn-primary">訂閱雙週報</button>
+        </form>
+      </div>
+      <div class="footer-sitemap">
+        <div class="footer-col">
+          <a href="index.html" class="brand-logo" style="margin-bottom:14px;">
+            <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></span>
+            <span>NexFlow AI 智流雲</span>
+          </a>
+          <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:16px;">台北市信義區松仁路 89 號 16 樓<br>服務專線：(02) 8789-4200</p>
+          <span class="status-badge">● All Systems Operational (99.99%)</span>
+        </div>
+        <div class="footer-col">
+          <h4>產品與方案</h4>
+          <ul class="footer-links">
+            <li><a href="services.html">解決方案與定價</a></li>
+            <li><a href="service-detail.html">方案架構詳情</a></li>
+            <li><a href="process.html">4 週企業導入流程</a></li>
+            <li><a href="booking.html">預約 Demo 與試用</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>實證與資源</h4>
+          <ul class="footer-links">
+            <li><a href="portfolio.html">客戶成功案例</a></li>
+            <li><a href="reviews.html">客戶見證評價</a></li>
+            <li><a href="blog.html">技術工程專欄</a></li>
+            <li><a href="blog-detail.html">RAG 架構深度文章</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>公司與支援</h4>
+          <ul class="footer-links">
+            <li><a href="about.html">關於團隊</a></li>
+            <li><a href="faq.html">常見問題 FAQ</a></li>
+            <li><a href="contact.html">聯絡我們</a></li>
+            <li><a href="https://line.me" target="_blank" rel="noopener">官方 LINE 技術諮詢</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 NexFlow AI 智流雲股份有限公司. All rights reserved.</span>
+        <span>SOC2 Type II · ISO 27001 · Made in Taipei</span>
+      </div>
+    </div>
+  </footer>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

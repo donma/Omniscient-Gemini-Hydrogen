@@ -1,0 +1,95 @@
+/* ==========================================================================
+   MISTWOOD 霧森夜癒 — Responsive Breakpoints
+   ========================================================================== */
+
+@media (max-width: 1220px) {
+  .nav-group {
+    display: none;
+  }
+
+  .nav-split {
+    grid-template-columns: 1fr auto;
+  }
+
+  .brand-logo {
+    align-items: flex-start;
+    text-align: left;
+    padding: 0;
+  }
+
+  .mobile-toggle {
+    display: flex;
+  }
+}
+
+@media (max-width: 960px) {
+  .section {
+    padding: 4.5rem 0;
+  }
+
+  .split-grid,
+  .suite-panoramic,
+  .footer-zen {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+  }
+
+  .cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .suite-panoramic__media {
+    min-height: 260px;
+  }
+
+  .suite-panoramic__body {
+    padding: 1.75rem;
+  }
+}
+
+@media (max-width: 680px) {
+  .cards-grid,
+  .cards-grid--2,
+  .pillars-list,
+  .form-grid,
+  .footer-links-cols {
+    grid-template-columns: 1fr;
+  }
+
+  .ritual-timeline {
+    padding-left: 1.9rem;
+  }
+
+  .ritual-timeline::before {
+    left: 0.45rem;
+  }
+
+  .ritual-node {
+    grid-template-columns: 1fr;
+    padding: 1.35rem;
+    gap: 1rem;
+  }
+
+  .ritual-node::before {
+    left: -1.8rem;
+  }
+
+  .ritual-node__side {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .form-panel {
+    padding: 1.5rem;
+  }
+
+  .floating-reserve {
+    right: 1rem;
+    bottom: 1rem;
+  }
+
+  .floating-reserve .btn-sage {
+    padding: 0.75rem 1.35rem;
+    font-size: 0.85rem;
+  }
+}

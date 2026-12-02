@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>解析針對亞太製造業的新型 BYOVD 驅動提權攻擊鏈｜AEGIS CORE 威脅情資誌</title>
+  <meta name="description" content="深度拆解 BYOVD (Bring Your Own Vulnerable Driver) 攻擊技術、MITRE ATT&CK T1068 映射與 SOC 即時偵測對策。" />
+  <meta property="og:title" content="解析針對亞太製造業的新型 BYOVD 驅動提權攻擊鏈" />
+  <meta property="og:description" content="包含 Sigma 偵測規則邏輯與 Windows 核心隔離建議。" />
+  <meta property="og:type" content="article" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1200&q=80" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/responsive.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "解析針對亞太製造業的新型 BYOVD 驅動提權攻擊鏈",
+    "datePublished": "2026-11-28",
+    "dateModified": "2026-11-28",
+    "author": {
+      "@type": "Organization",
+      "name": "AEGIS CORE 威脅情資研究團隊"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "AEGIS CORE 曜盾資安戰情中心"
+    },
+    "image": "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1200&q=80",
+    "description": "深度拆解 BYOVD (Bring Your Own Vulnerable Driver) 攻擊技術、MITRE ATT&CK 映射與 SOC 即時偵測對策。"
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-group">
+        <a href="index.html" class="brand-logo"><span class="brand-mark">A7</span><span class="brand-text"><span class="brand-name">AEGIS CORE</span><span class="brand-sub">曜盾資安戰情中心</span></span></a>
+        <div class="soc-status-badge"><span class="pulse-dot"></span><span>SOC // ONLINE · 0 CRITICAL</span></div>
+      </div>
+      <nav class="main-nav" aria-label="主導覽列">
+        <ul class="nav-links">
+          <li><a href="index.html">首頁</a></li>
+          <li><a href="about.html">關於我們</a></li>
+          <li><a href="services.html">防禦矩陣</a></li>
+          <li><a href="service-detail.html">方案詳情</a></li>
+          <li><a href="portfolio.html">情資案例</a></li>
+          <li><a href="reviews.html">企業見證</a></li>
+          <li><a href="process.html">導入流程</a></li>
+          <li><a href="blog.html" class="active">威脅情資誌</a></li>
+          <li><a href="faq.html">常見問題</a></li>
+          <li><a href="contact.html">聯絡我們</a></li>
+        </ul>
+        <a href="booking.html" class="nav-cta">預約資安健檢</a>
+      </nav>
+      <button type="button" class="menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="mobile-drawer"><span>MENU</span><span>☰</span></button>
+    </div>
+  </header>
+
+  <div class="mobile-drawer-backdrop" data-drawer-backdrop></div>
+  <aside id="mobile-drawer" class="mobile-drawer" data-mobile-drawer>
+    <div class="drawer-header"><span class="mono text-cyan">AEGIS CORE // NAV</span><button type="button" class="drawer-close" data-drawer-close>CLOSE ✕</button></div>
+    <nav class="drawer-links">
+      <a href="index.html"><span>首頁</span><span class="mono">01</span></a>
+      <a href="about.html"><span>關於我們</span><span class="mono">02</span></a>
+      <a href="services.html"><span>防禦矩陣</span><span class="mono">03</span></a>
+      <a href="service-detail.html"><span>方案詳情</span><span class="mono">04</span></a>
+      <a href="portfolio.html"><span>情資案例</span><span class="mono">05</span></a>
+      <a href="reviews.html"><span>企業見證</span><span class="mono">06</span></a>
+      <a href="process.html"><span>導入流程</span><span class="mono">07</span></a>
+      <a href="blog.html" class="active"><span>威脅情資誌</span><span class="mono">08</span></a>
+      <a href="faq.html"><span>常見問題</span><span class="mono">09</span></a>
+      <a href="contact.html"><span>聯絡我們</span><span class="mono">10</span></a>
+      <a href="booking.html"><span>預約資安健檢</span><span class="mono">CTA</span></a>
+    </nav>
+    <div class="drawer-footer"><div class="soc-status-badge"><span class="pulse-dot"></span><span>CSIRT 24/7 待命中</span></div><p>專線：<span class="mono text-cyan">(02) 8758-4409</span></p></div>
+  </aside>
+
+  <main>
+    <section class="page-hero">
+      <div class="container" style="max-width:920px;">
+        <div class="breadcrumb"><a href="index.html">首頁</a><span>/</span><a href="blog.html">威脅情資誌</a><span>/</span><span>技術報告</span></div>
+        <span class="eyebrow">ADVISORY // TLP:WHITE · 2026-11-28</span>
+        <h1>解析針對亞太製造業的新型 BYOVD 驅動提權攻擊鏈</h1>
+        <p>作者：AEGIS CORE 威脅情資研究團隊｜閱讀時間：6 分鐘｜MITRE 對應：<span class="mono text-cyan">T1068 / T1562.001</span></p>
+      </div>
+    </section>
+
+    <section class="section">
+      <article class="container" style="max-width:920px;">
+        <div class="visual-frame" style="margin-bottom:32px;">
+          <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1200&q=80" alt="BYOVD 驅動程式提權分析示意圖" />
+        </div>
+
+        <h2 style="font-size:1.45rem; margin-bottom:12px;">1. 威脅摘要與攻擊動機</h2>
+        <p style="color:var(--text-secondary); margin-bottom:24px;">近期在亞太區半導體封測與精密製造供應鏈中，AEGIS CORE 戰情中心連續觀測到攻擊者在取得初始本機管理員權限後，不再直接投放勒索軟體加密器，而是先載入含有已知記憶體寫入漏洞的舊版合法數位簽章驅動程式（BYOVD），藉此於 Ring 0 核心層級終止端點防護（EDR）服務。</p>
+
+        <h2 style="font-size:1.45rem; margin-bottom:12px;">2. 關鍵 MITRE ATT&amp;CK 行為指標</h2>
+        <div class="data-table-wrap" style="margin-bottom:28px;">
+          <table class="data-table">
+            <thead>
+              <tr><th>攻擊階段</th><th>技術編號</th><th>觀測特徵</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>權限提升</td><td class="mono text-cyan">T1068</td><td>透過 <span class="mono">sc.exe create</span> 載入異常路徑之 <span class="mono">.sys</span> 驅動</td></tr>
+              <tr><td>防禦規避</td><td class="mono text-cyan">T1562.001</td><td>呼叫 <span class="mono">ZwTerminateProcess</span> 強制關閉安全代理程序</td></tr>
+              <tr><td>橫向移動</td><td class="mono text-cyan">T1021.002</td><td>利用本機 LSASS 傾印憑證連線至內部檔案伺服器</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 style="font-size:1.45rem; margin-bottom:12px;">3. 企業立即緩解與 SOC 偵測建議</h2>
+        <p style="color:var(--text-secondary); margin-bottom:24px;">建議資訊團隊於 Windows 端點啟用「Microsoft 易受攻擊驅動程式封鎖清單 (HVCI)」，並於 SIEM 中針對非 <span class="mono">System32\drivers</span> 路徑載入的未知驅動事件設定即時告警。若需驗證貴司端點是否能抵禦此類手法，歡迎預約免費紫隊檢測。</p>
+
+        <div class="cta-banner">
+          <div>
+            <h3 style="font-size:1.25rem; margin-bottom:6px;">不確定現有 EDR 是否能防禦核心層繞過？</h3>
+            <p style="color:var(--text-secondary); font-size:0.94rem;">申請 AEGIS CORE 免費外部暴露面健檢與紫隊規則檢視。</p>
+          </div>
+          <a href="booking.html" class="btn btn-primary">預約資安健檢</a>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div><a href="index.html" class="brand-logo" style="margin-bottom:12px;"><span class="brand-mark">A7</span><span class="brand-text"><span class="brand-name">AEGIS CORE</span><span class="brand-sub">曜盾資安戰情中心</span></span></a><p style="color:var(--text-secondary); font-size:0.9rem;">專注於 24/7 SOC 託管監控、零信任網路架構與紅隊實戰演練的企業級資安夥伴。</p><div class="iso-badges"><span class="iso-badge">ISO/IEC 27001:2022</span><span class="iso-badge">SOC 2 TYPE II</span><span class="iso-badge">CSA STAR</span><span class="iso-badge">FIRST CSIRT</span></div></div>
+        <div><h3 class="footer-heading">防禦與架構</h3><ul class="footer-links"><li><a href="services.html">防禦矩陣總覽</a></li><li><a href="service-detail.html">24/7 MDR 方案詳情</a></li><li><a href="process.html">四階段導入流程</a></li><li><a href="portfolio.html">情資實戰案例</a></li></ul></div>
+        <div><h3 class="footer-heading">信任與知識庫</h3><ul class="footer-links"><li><a href="about.html">關於曜盾戰情團隊</a></li><li><a href="reviews.html">企業資安長見證</a></li><li><a href="blog.html">威脅情資誌專欄</a></li><li><a href="faq.html">採購與合規 FAQ</a></li></ul></div>
+        <div><h3 class="footer-heading">24/7 CSIRT 緊急通報</h3><ul class="footer-links" style="color:var(--text-secondary); font-size:0.9rem;"><li>專線：<span class="mono text-cyan">(02) 8758-4409</span></li><li>信箱：<span class="mono">soc@aegiscore.tw</span></li><li>地址：台北市南港區經貿二路 188 號 16 樓</li><li><a href="booking.html" class="text-emerald mono">→ 預約企業資安健檢</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><span>&copy; 2026 AEGIS CORE 曜盾資安戰情中心. All rights reserved.</span><span class="mono">TLP:CLEAR // ALL SYSTEMS OPERATIONAL</span></div>
+    </div>
+  </footer>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

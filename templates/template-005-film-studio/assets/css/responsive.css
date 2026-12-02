@@ -1,0 +1,119 @@
+/* ==========================================================================
+   LUMEN REEL STUDIO | 光幀製片廠 — Responsive Rules
+   ========================================================================== */
+
+@media (max-width: 1260px) {
+  .cinema-nav {
+    display: none;
+  }
+
+  .cinema-header {
+    padding: 0 20px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .widescreen-frame {
+    aspect-ratio: 16 / 9;
+    min-height: 380px;
+  }
+
+  .widescreen-content {
+    padding: 32px;
+  }
+
+  .showreel-reel-bar {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .pipeline-accordion {
+    flex-direction: column;
+    min-height: auto;
+  }
+
+  .pipeline-panel {
+    min-width: 100%;
+    flex: none !important;
+  }
+
+  .pipeline-title-collapsed {
+    writing-mode: horizontal-tb;
+    margin: 8px 0 0;
+  }
+
+  .masonry-wall {
+    column-count: 2;
+  }
+
+  .grid-4,
+  .kpi-strip,
+  .credits-roll-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .kpi-cell {
+    border-bottom: 1px solid var(--silver-border);
+  }
+
+  .split-feature {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 20px;
+  }
+
+  .section-pad {
+    padding: 64px 0;
+  }
+
+  .section-header-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .widescreen-frame {
+    aspect-ratio: 4 / 3;
+    min-height: 360px;
+  }
+
+  .widescreen-content {
+    padding: 24px 20px;
+  }
+
+  .grid-2,
+  .grid-3,
+  .form-grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .masonry-wall {
+    column-count: 1;
+  }
+
+  .floating-cinema-bar {
+    right: 14px;
+    bottom: 14px;
+  }
+}
+
+@media (max-width: 520px) {
+  .showreel-reel-bar,
+  .grid-4,
+  .kpi-strip,
+  .credits-roll-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .kpi-cell {
+    border-right: none;
+  }
+
+  .widescreen-hud-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+}

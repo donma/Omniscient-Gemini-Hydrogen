@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>演出節目｜VELVET BRASS 絲絨黃銅爵士俱樂部</title>
+  <meta name="description" content="瀏覽 VELVET BRASS 本月現場爵士演出節目表，包含硬咆勃、鋼琴三重奏、巴薩諾瓦與深夜 Jam Session，支援分類篩選與線上購票。">
+  <meta property="og:title" content="演出節目｜VELVET BRASS 絲絨黃銅爵士俱樂部">
+  <meta property="og:description" content="週二至週日每晚兩場精彩爵士現場演奏，立即挑選您心儀的夜晚。">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1200&q=80">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+  <div class="marquee-strip" aria-label="今夜舞台快訊">
+    <div class="marquee-track">
+      <span class="marquee-item"><span class="marquee-dot"></span> TONIGHT ON STAGE：20:30 林韋辰薩克斯風四重奏</span>
+      <span class="marquee-item"><span class="marquee-dot"></span> 22:15 午夜硬咆勃即興 Jam Session</span>
+      <span class="marquee-item"><span class="marquee-dot"></span> DOORS OPEN 19:00 · 演出期間請勿使用閃光燈</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <button class="hamburger-btn" id="hamburgerBtn" type="button" aria-label="開啟導覽選單" aria-controls="mobileDrawer" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <a href="index.html" class="brand-logo">
+        <span class="brand-crest" aria-hidden="true">VB</span>
+        <span class="brand-text">
+          <span class="brand-en">VELVET BRASS</span>
+          <span class="brand-zh">絲絨黃銅爵士俱樂部</span>
+        </span>
+      </a>
+      <nav class="desktop-nav" aria-label="主要導覽">
+        <a href="index.html" class="nav-link">首頁</a>
+        <a href="about.html" class="nav-link">俱樂部故事</a>
+        <a href="services.html" class="nav-link active">演出節目</a>
+        <a href="service-detail.html" class="nav-link">演出詳情</a>
+        <a href="portfolio.html" class="nav-link">黑膠典藏</a>
+        <a href="reviews.html" class="nav-link">樂迷口碑</a>
+        <a href="faq.html" class="nav-link">常見問題</a>
+        <a href="booking.html" class="nav-link">訂位購票</a>
+        <a href="process.html" class="nav-link">入場須知</a>
+        <a href="blog.html" class="nav-link">爵士專欄</a>
+        <a href="contact.html" class="nav-link">聯絡我們</a>
+      </nav>
+      <a href="booking.html" class="header-cta">訂位購票</a>
+    </div>
+  </header>
+
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="mobile-drawer" id="mobileDrawer" aria-hidden="true" aria-label="行動版導覽選單">
+    <div class="drawer-head">
+      <span class="brand-en">VELVET BRASS</span>
+      <button class="drawer-close" id="drawerClose" type="button" aria-label="關閉選單">&times;</button>
+    </div>
+    <nav class="drawer-nav">
+      <a href="index.html">首頁</a>
+      <a href="about.html">俱樂部故事</a>
+      <a href="services.html" class="active">演出節目</a>
+      <a href="service-detail.html">演出詳情</a>
+      <a href="portfolio.html">黑膠典藏</a>
+      <a href="reviews.html">樂迷口碑</a>
+      <a href="faq.html">常見問題</a>
+      <a href="booking.html">訂位購票</a>
+      <a href="process.html">入場須知</a>
+      <a href="blog.html">爵士專欄</a>
+      <a href="contact.html">聯絡我們</a>
+    </nav>
+    <div class="drawer-footer">
+      <p><strong>BOX OFFICE</strong><br>(02) 2708-1998<br>台北市大安區安和路一段 88 號 B1</p>
+    </div>
+  </aside>
+
+  <main>
+    <section class="page-hero">
+      <img class="page-hero-bg" src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1200&q=80" alt="現場爵士舞台燈光與觀眾席">
+      <div class="page-hero-overlay"></div>
+      <div class="container page-hero-content">
+        <span class="eyebrow">Concert Billboard · December</span>
+        <h1>演出節目表與票價方案</h1>
+        <p>每場演出皆含單杯精選威士忌或無酒精特調，座位分為舞台前排桌席、黃銅吧檯席與經典沙發區。</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="filter-bar" data-filter-group=".billboard-card" role="group" aria-label="節目風格篩選">
+          <button class="filter-btn active" type="button" data-filter="all">全部場次</button>
+          <button class="filter-btn" type="button" data-filter="bop">硬咆勃 / 銅管</button>
+          <button class="filter-btn" type="button" data-filter="trio">鋼琴三重奏</button>
+          <button class="filter-btn" type="button" data-filter="vocal">人聲 / 巴薩諾瓦</button>
+          <button class="filter-btn" type="button" data-filter="jam">深夜 Jam</button>
+        </div>
+
+        <div class="billboard-grid">
+          <article class="billboard-card" data-category="bop">
+            <div class="billboard-media">
+              <img src="https://images.unsplash.com/photo-1511192336575-5a79af67a629?auto=format&fit=crop&w=1200&q=80" alt="林韋辰薩克斯風四重奏演出照" loading="lazy">
+              <span class="billboard-set-tag">TUE · 20:30</span>
+            </div>
+            <div class="billboard-body">
+              <div class="billboard-date">HARD BOP TRIBUTE</div>
+              <h2 class="billboard-title">林韋辰四重奏：向 John Coltrane 致敬</h2>
+              <p class="billboard-desc">高張力次中音薩克斯風與緊湊節奏組，完整演繹經典藍調與調式爵士名曲。</p>
+              <div class="billboard-meta">
+                <span class="billboard-price">NT$ 850</span>
+                <a href="service-detail.html" class="billboard-link">場次詳情</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="billboard-card" data-category="trio">
+            <div class="billboard-media">
+              <img src="https://images.unsplash.com/photo-1465847899084-d164df4dedc6?auto=format&fit=crop&w=1200&q=80" alt="陳品妤鋼琴三重奏演出照" loading="lazy">
+              <span class="billboard-set-tag">WED · 20:30</span>
+            </div>
+            <div class="billboard-body">
+              <div class="billboard-date">PIANO TRIO</div>
+              <h2 class="billboard-title">陳品妤三重奏：冬夜抒情曲</h2>
+              <p class="billboard-desc">細膩觸鍵與大提琴般低音線條交織，最適合搭配泥煤單一純麥威士忌。</p>
+              <div class="billboard-meta">
+                <span class="billboard-price">NT$ 800</span>
+                <a href="service-detail.html" class="billboard-link">場次詳情</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="billboard-card" data-category="bop">
+            <div class="billboard-media">
+              <img src="https://images.unsplash.com/photo-1415201364774-f6f0bb35f28f?auto=format&fit=crop&w=1200&q=80" alt="台北黃銅五重奏舞台畫面" loading="lazy">
+              <span class="billboard-set-tag">THU · 21:00</span>
+            </div>
+            <div class="billboard-body">
+              <div class="billboard-date">BRASS QUINTET</div>
+              <h2 class="billboard-title">台北黃銅五重奏：Jazz Messengers</h2>
+              <p class="billboard-desc">小號與長號雙聲部齊鳴，帶您重返 1960 年代紐約地下俱樂部的熱血夜晚。</p>
+              <div class="billboard-meta">
+                <span class="billboard-price">NT$ 950</span>
+                <a href="service-detail.html" class="billboard-link">場次詳情</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="billboard-card" data-category="vocal">
+            <div class="billboard-media">
+              <img src="https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?auto=format&fit=crop&w=1200&q=80" alt="爵士吉他與女聲二重奏" loading="lazy">
+              <span class="billboard-set-tag">FRI · 20:30</span>
+            </div>
+            <div class="billboard-body">
+              <div class="billboard-date">VOCAL &amp; GUITAR</div>
+              <h2 class="billboard-title">蘇菲亞爵士人聲之夜：絲絨年代</h2>
+              <p class="billboard-desc">煙燻質感女聲演繹 Billie Holiday 與 Ella Fitzgerald 黃金時期經典情歌。</p>
+              <div class="billboard-meta">
+                <span class="billboard-price">NT$ 950</span>
+                <a href="service-detail.html" class="billboard-link">場次詳情</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="billboard-card" data-category="jam">
+            <div class="billboard-media">
+              <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=1200&q=80" alt="午夜即興交流舞台麥克風" loading="lazy">
+              <span class="billboard-set-tag">SAT · 23:45</span>
+            </div>
+            <div class="billboard-body">
+              <div class="billboard-date">MIDNIGHT JAM</div>
+              <h2 class="billboard-title">週六午夜 Open Jam Session</h2>
+              <p class="billboard-desc">歡迎攜帶樂器登台與駐場節奏組切磋，體驗無預警的即興火花。</p>
+              <div class="billboard-meta">
+                <span class="billboard-price">NT$ 650</span>
+                <a href="booking.html" class="billboard-link">立即預約</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="billboard-card" data-category="vocal">
+            <div class="billboard-media">
+              <img src="https://images.unsplash.com/photo-1575037614876-c38a4d44f5b8?auto=format&fit=crop&w=1200&q=80" alt="週日微醺爵士調酒與舞台氛圍" loading="lazy">
+              <span class="billboard-set-tag">SUN · 20:00</span>
+            </div>
+            <div class="billboard-body">
+              <div class="billboard-date">BOSSA NOVA</div>
+              <h2 class="billboard-title">里約微醺夜：Getz / Gilberto 專場</h2>
+              <p class="billboard-desc">輕快慵懶的森巴切分音，為一週畫下最優雅放鬆的句點。</p>
+              <div class="billboard-meta">
+                <span class="billboard-price">NT$ 750</span>
+                <a href="booking.html" class="billboard-link">立即預約</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="box-office-footer">
+    <div class="container">
+      <div class="ticket-stub">
+        <div class="ticket-main">
+          <div>
+            <h3 class="footer-heading">VELVET BRASS</h3>
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin: 0 0 1rem;">台北大安區現場爵士俱樂部與黑膠沙龍。</p>
+            <p style="color: var(--brass-bright); font-size: 0.88rem; margin: 0;">台北市大安區安和路一段 88 號 B1</p>
+          </div>
+          <div>
+            <h3 class="footer-heading">節目與典藏</h3>
+            <ul class="footer-links">
+              <li><a href="services.html">演出節目表</a></li>
+              <li><a href="service-detail.html">本週精選專場</a></li>
+              <li><a href="portfolio.html">黑膠典藏室</a></li>
+              <li><a href="blog.html">爵士專欄與樂評</a></li>
+              <li><a href="reviews.html">樂迷口碑見證</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="footer-heading">票務與指引</h3>
+            <ul class="footer-links">
+              <li><a href="booking.html">線上訂位購票</a></li>
+              <li><a href="process.html">入場須知與禮儀</a></li>
+              <li><a href="faq.html">常見問題 FAQ</a></li>
+              <li><a href="about.html">俱樂部故事</a></li>
+              <li><a href="contact.html">聯絡與包場洽詢</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="ticket-stub-side">
+          <div>
+            <span class="admit-label">ADMIT ONE · BOX OFFICE</span>
+            <p style="margin: 0 0 0.5rem; font-family: var(--font-display); font-size: 1.25rem; color: var(--text-ivory);">(02) 2708-1998</p>
+            <p style="margin: 0; font-size: 0.88rem; color: var(--text-muted);">週二至週日 19:00 – 01:00（週五六至 02:30）</p>
+          </div>
+          <a href="booking.html" class="btn btn-brass" style="margin-top: 1.5rem; width: 100%;">預訂今夜席次</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 VELVET BRASS 絲絨黃銅爵士俱樂部. All Rights Reserved.</span>
+        <span>禁止酒駕 · 未滿十八歲請勿飲酒</span>
+      </div>
+    </div>
+  </footer>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

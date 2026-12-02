@@ -1,0 +1,107 @@
+/* ==========================================================================
+   VELVET BRASS 絲絨黃銅爵士俱樂部 — Responsive Breakpoints
+   ========================================================================== */
+
+@media (max-width: 1120px) {
+  .hamburger-btn {
+    display: inline-flex;
+    order: -1; /* Left-aligned mobile hamburger per T007 spec */
+  }
+
+  .desktop-nav {
+    display: none;
+  }
+
+  .header-inner {
+    justify-content: space-between;
+  }
+
+  .billboard-grid,
+  .vinyl-grid,
+  .cards-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .ticket-stub {
+    grid-template-columns: 1fr;
+  }
+
+  .ticket-main {
+    border-right: 0;
+    border-bottom: 2px dashed var(--border-brass);
+  }
+
+  .ticket-main::before,
+  .ticket-main::after {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .hero-grid,
+  .split-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-poster-visual img {
+    min-height: 320px;
+  }
+
+  .ticket-main {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .section {
+    padding: 3.6rem 0;
+  }
+
+  .poster-frame {
+    padding: 0.65rem;
+  }
+
+  .hero-grid {
+    padding: 0.9rem;
+    gap: 1.5rem;
+  }
+
+  .tonight-item {
+    grid-template-columns: 70px 1fr;
+  }
+
+  .tonight-seat {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+
+  .billboard-grid,
+  .vinyl-grid,
+  .cards-3,
+  .cards-2,
+  .form-grid,
+  .ticket-main {
+    grid-template-columns: 1fr;
+  }
+
+  .etiquette-step {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .step-num {
+    border-right: 0;
+    border-bottom: 1px dashed var(--border-brass);
+    padding-right: 0;
+    padding-bottom: 0.5rem;
+  }
+
+  .header-cta {
+    padding: 0.48rem 0.82rem;
+    font-size: 0.82rem;
+  }
+
+  .brand-en {
+    font-size: 0.98rem;
+  }
+}

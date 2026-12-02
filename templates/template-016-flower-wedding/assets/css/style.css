@@ -1,0 +1,1045 @@
+/* ==========================================================================
+   T016 Flower Wedding — 蒔花境 ATELIER FLORA
+   Ivory Floral Paper & Dusty Sage / Rose Editorial Design System
+   ========================================================================== */
+
+:root {
+  --bg-ivory: #fbf9f5;
+  --bg-linen: #efeae1;
+  --bg-soft: #f6f2eb;
+  --sage: #7f8e7e;
+  --sage-deep: #485647;
+  --rose: #8c6d62;
+  --rose-deep: #6b4f45;
+  --ink: #2f2b28;
+  --ink-muted: #5b534d;
+  --hairline: rgba(47, 43, 40, 0.14);
+  --hairline-strong: rgba(47, 43, 40, 0.28);
+  --white: #ffffff;
+
+  --font-display: 'Cormorant Garamond', 'Noto Serif TC', Georgia, serif;
+  --font-serif: 'Noto Serif TC', 'Cormorant Garamond', serif;
+  --font-sans: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --container-max: 1320px;
+  --header-h: 78px;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --transition: 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-ivory);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.75;
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--transition), border-color var(--transition), background-color var(--transition);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--sage-deep);
+  outline-offset: 2px;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+/* Typography Helpers */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--rose-deep);
+}
+
+.eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 28px;
+  height: 1px;
+  background-color: var(--rose-deep);
+}
+
+.section-title {
+  margin: 14px 0 18px;
+  font-family: var(--font-serif);
+  font-size: clamp(1.85rem, 3.2vw, 2.75rem);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0.03em;
+  color: var(--ink);
+}
+
+.section-lead {
+  margin: 0;
+  max-width: 640px;
+  color: var(--ink-muted);
+  font-size: 1.02rem;
+  line-height: 1.85;
+}
+
+/* Buttons & Links */
+.btn-editorial {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 30px;
+  background-color: var(--ink);
+  color: var(--bg-ivory);
+  border: 1px solid var(--ink);
+  font-size: 0.92rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  border-radius: var(--radius-sm);
+}
+
+.btn-editorial:hover {
+  background-color: var(--sage-deep);
+  border-color: var(--sage-deep);
+  color: var(--white);
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 28px;
+  background-color: transparent;
+  color: var(--ink);
+  border: 1px solid var(--hairline-strong);
+  font-size: 0.92rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  border-radius: var(--radius-sm);
+}
+
+.btn-outline:hover {
+  background-color: var(--bg-linen);
+  border-color: var(--ink);
+}
+
+.link-underline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--ink);
+}
+
+.link-underline:hover {
+  color: var(--rose-deep);
+  border-bottom-color: var(--rose-deep);
+}
+
+/* ==========================================================================
+   Header — Hairline-Bordered Transparent Light Nav + Right Mobile Drawer
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 900;
+  background-color: rgba(251, 249, 245, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: var(--header-h);
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+.brand-mark {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+  flex-shrink: 0;
+}
+
+.brand-en {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--ink);
+}
+
+.brand-tc {
+  font-family: var(--font-serif);
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  color: var(--rose-deep);
+}
+
+.desktop-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+}
+
+.desktop-nav a {
+  position: relative;
+  padding: 6px 4px;
+  font-size: 0.85rem;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.desktop-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background-color: var(--rose-deep);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform var(--transition);
+}
+
+.desktop-nav a:hover,
+.desktop-nav a.is-active {
+  color: var(--rose-deep);
+  font-weight: 500;
+}
+
+.desktop-nav a:hover::after,
+.desktop-nav a.is-active::after {
+  transform: scaleX(1);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.header-cta {
+  padding: 9px 18px;
+  background-color: var(--ink);
+  color: var(--bg-ivory);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+}
+
+.header-cta:hover {
+  background-color: var(--sage-deep);
+  color: var(--white);
+}
+
+.drawer-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  background: transparent;
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+}
+
+.drawer-toggle:hover {
+  background-color: var(--bg-linen);
+}
+
+/* Right Mobile Drawer */
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 990;
+  background-color: rgba(47, 43, 40, 0.45);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.drawer-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.mobile-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1000;
+  width: min(360px, 88vw);
+  background-color: var(--bg-ivory);
+  border-left: 1px solid var(--hairline);
+  padding: 28px 28px 36px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow-y: auto;
+  transform: translateX(100%);
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mobile-drawer.is-open {
+  transform: translateX(0);
+}
+
+.drawer-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.drawer-close {
+  width: 38px;
+  height: 38px;
+  background: transparent;
+  border: 1px solid var(--hairline-strong);
+  color: var(--ink);
+  font-size: 1.25rem;
+  line-height: 1;
+  border-radius: var(--radius-sm);
+}
+
+.drawer-close:hover {
+  background-color: var(--bg-linen);
+}
+
+.drawer-nav {
+  display: flex;
+  flex-direction: column;
+  margin: 22px 0;
+}
+
+.drawer-nav a {
+  padding: 12px 4px;
+  border-bottom: 1px solid var(--hairline);
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.drawer-nav a.is-active,
+.drawer-nav a:hover {
+  color: var(--rose-deep);
+  padding-left: 10px;
+}
+
+.drawer-footer {
+  padding-top: 18px;
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   Hero — Poetic Serif Overlay Floral Canvas
+   ========================================================================== */
+.hero-canvas {
+  position: relative;
+  min-height: 82vh;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--hairline);
+  overflow: hidden;
+  background-color: var(--bg-linen);
+}
+
+.hero-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    102deg,
+    rgba(251, 249, 245, 0.95) 0%,
+    rgba(251, 249, 245, 0.86) 46%,
+    rgba(251, 249, 245, 0.32) 100%
+  );
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 640px;
+  padding: 96px 0;
+}
+
+.hero-title {
+  margin: 18px 0 22px;
+  font-family: var(--font-serif);
+  font-size: clamp(2.3rem, 4.6vw, 3.85rem);
+  font-weight: 500;
+  line-height: 1.22;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+
+.hero-title em {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  color: var(--rose-deep);
+  display: block;
+  font-size: 0.68em;
+  margin-top: 8px;
+}
+
+.hero-desc {
+  margin: 0 0 34px;
+  font-size: 1.05rem;
+  line-height: 1.9;
+  color: var(--ink-muted);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+}
+
+.hero-meta-strip {
+  background-color: var(--bg-soft);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.meta-strip-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.meta-cell {
+  padding: 24px 20px;
+  border-right: 1px solid var(--hairline);
+}
+
+.meta-cell:last-child {
+  border-right: none;
+}
+
+.meta-label {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--rose-deep);
+}
+
+.meta-value {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  color: var(--ink);
+}
+
+/* ==========================================================================
+   Page Hero (Inner Pages)
+   ========================================================================== */
+.page-hero {
+  background-color: var(--bg-linen);
+  border-bottom: 1px solid var(--hairline);
+  padding: 76px 0 64px;
+}
+
+.page-hero-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 48px;
+  align-items: end;
+}
+
+.page-hero h1 {
+  margin: 14px 0 0;
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 3.8vw, 3.1rem);
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.page-hero-note {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 1rem;
+  line-height: 1.85;
+}
+
+/* ==========================================================================
+   Sections & Editorial Bands
+   ========================================================================== */
+.section-pad {
+  padding: 96px 0;
+}
+
+.section-linen {
+  background-color: var(--bg-linen);
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px;
+  margin-bottom: 48px;
+}
+
+/* Poetic Intro Split */
+.editorial-split {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: 64px;
+  align-items: center;
+}
+
+.framed-photo {
+  padding: 14px;
+  background-color: var(--bg-soft);
+  border: 1px solid var(--hairline);
+}
+
+.framed-photo img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.photo-caption {
+  margin-top: 12px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--ink-muted);
+  display: flex;
+  justify-content: space-between;
+}
+
+/* ==========================================================================
+   Organic Masonry Wedding Floral Gallery
+   ========================================================================== */
+.masonry-gallery {
+  column-count: 3;
+  column-gap: 28px;
+}
+
+.masonry-item {
+  break-inside: avoid;
+  margin-bottom: 28px;
+  background-color: var(--bg-soft);
+  border: 1px solid var(--hairline);
+  padding: 14px;
+  transition: transform var(--transition), border-color var(--transition);
+}
+
+.masonry-item:hover {
+  transform: translateY(-4px);
+  border-color: var(--rose);
+}
+
+.masonry-item img {
+  width: 100%;
+  object-fit: cover;
+}
+
+.masonry-tall img {
+  aspect-ratio: 3 / 4;
+}
+
+.masonry-wide img {
+  aspect-ratio: 4 / 3;
+}
+
+.masonry-square img {
+  aspect-ratio: 1 / 1;
+}
+
+.masonry-meta {
+  padding: 14px 4px 4px;
+}
+
+.masonry-tag {
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  color: var(--sage-deep);
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.masonry-title {
+  margin: 4px 0 6px;
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.masonry-venue {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+}
+
+/* Filter Bar (Portfolio / Blog) */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 36px;
+}
+
+.filter-btn {
+  padding: 9px 20px;
+  background-color: transparent;
+  border: 1px solid var(--hairline-strong);
+  color: var(--ink);
+  font-size: 0.88rem;
+  letter-spacing: 0.06em;
+  border-radius: var(--radius-sm);
+}
+
+.filter-btn:hover,
+.filter-btn.is-active {
+  background-color: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg-ivory);
+}
+
+/* ==========================================================================
+   Tiered Wedding Floral Package Editorial
+   ========================================================================== */
+.package-editorial-list {
+  border-top: 1px solid var(--hairline);
+}
+
+.package-row {
+  display: grid;
+  grid-template-columns: 90px 1.2fr 1.4fr 220px;
+  gap: 32px;
+  align-items: start;
+  padding: 40px 0;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.package-num {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-style: italic;
+  color: var(--rose-deep);
+  line-height: 1;
+}
+
+.package-name h3 {
+  margin: 0 0 8px;
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.package-sub {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--sage-deep);
+  font-weight: 500;
+}
+
+.package-items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ink-muted);
+  font-size: 0.95rem;
+}
+
+.package-items li {
+  position: relative;
+  padding-left: 18px;
+  margin-bottom: 6px;
+}
+
+.package-items li::before {
+  content: "—";
+  position: absolute;
+  left: 0;
+  color: var(--rose);
+}
+
+.package-price-col {
+  text-align: right;
+}
+
+.package-price {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 14px;
+}
+
+/* ==========================================================================
+   Reviews, Process, FAQ, Cards & Forms
+   ========================================================================== */
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px;
+}
+
+.editorial-card {
+  background-color: var(--bg-soft);
+  border: 1px solid var(--hairline);
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.editorial-card-img {
+  padding: 0;
+  overflow: hidden;
+}
+
+.editorial-card-img img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.editorial-card-body {
+  padding: 28px;
+}
+
+.quote-mark {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  line-height: 0.8;
+  color: var(--rose);
+  margin-bottom: 12px;
+}
+
+.quote-text {
+  margin: 0 0 22px;
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 1.85;
+  color: var(--ink);
+}
+
+.quote-author {
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+  border-top: 1px solid var(--hairline);
+  padding-top: 14px;
+}
+
+/* FAQ Accordion */
+.faq-list {
+  border-top: 1px solid var(--hairline);
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--hairline);
+}
+
+.faq-question {
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 24px 0;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.faq-icon {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--rose-deep);
+  transition: transform 0.25s ease;
+}
+
+.faq-item.is-open .faq-icon {
+  transform: rotate(45deg);
+}
+
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease;
+}
+
+.faq-answer p {
+  margin: 0 0 24px;
+  color: var(--ink-muted);
+  line-height: 1.85;
+}
+
+/* Forms */
+.form-panel {
+  background-color: var(--bg-soft);
+  border: 1px solid var(--hairline);
+  padding: 42px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+}
+
+.form-full {
+  grid-column: 1 / -1;
+}
+
+.field-label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.field-input,
+.field-select,
+.field-textarea {
+  width: 100%;
+  padding: 13px 15px;
+  background-color: var(--bg-ivory);
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+}
+
+.field-textarea {
+  min-height: 130px;
+  resize: vertical;
+}
+
+.form-feedback {
+  display: none;
+  margin-top: 22px;
+  padding: 18px 22px;
+  background-color: var(--bg-linen);
+  border-left: 3px solid var(--sage-deep);
+  color: var(--ink);
+}
+
+.form-feedback.is-visible {
+  display: block;
+}
+
+/* ==========================================================================
+   CTA Banner & Minimal Botanical Monogram Footer
+   ========================================================================== */
+.inquiry-banner {
+  background-color: var(--bg-linen);
+  border-top: 1px solid var(--hairline);
+  padding: 84px 0;
+  text-align: center;
+}
+
+.inquiry-banner h2 {
+  margin: 14px auto 16px;
+  max-width: 680px;
+  font-family: var(--font-serif);
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.inquiry-banner p {
+  margin: 0 auto 30px;
+  max-width: 560px;
+  color: var(--ink-muted);
+}
+
+.site-footer {
+  background-color: var(--bg-ivory);
+  border-top: 1px solid var(--hairline);
+  padding: 72px 0 42px;
+}
+
+.footer-monogram-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-bottom: 48px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.monogram-seal {
+  width: 68px;
+  height: 68px;
+  border: 1px solid var(--rose);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-style: italic;
+  color: var(--rose-deep);
+  margin-bottom: 16px;
+}
+
+.footer-studio-name {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  letter-spacing: 0.2em;
+  color: var(--ink);
+}
+
+.footer-studio-sub {
+  margin-top: 4px;
+  font-family: var(--font-serif);
+  font-size: 0.85rem;
+  letter-spacing: 0.2em;
+  color: var(--ink-muted);
+}
+
+.footer-columns {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr 1.2fr;
+  gap: 36px;
+  padding: 44px 0;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.footer-col-title {
+  margin: 0 0 16px;
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+}
+
+.footer-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.footer-links li {
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+}
+
+.footer-links a:hover {
+  color: var(--rose-deep);
+}
+
+.footer-bottom {
+  padding-top: 26px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+}

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>方案詳情：24/7 MDR 全方位戰情託管｜AEGIS CORE 曜盾資安</title>
+  <meta name="description" content="深入了解 AEGIS CORE 24/7 MDR 託管偵測回應架構：遙測資料流、SOAR 自動圍堵劇本、MITRE ATT&CK 規則覆蓋率與 14 天快速上線時程。" />
+  <meta property="og:title" content="方案詳情：24/7 MDR 全方位戰情託管｜AEGIS CORE 曜盾資安" />
+  <meta property="og:description" content="從端點代理到雲端日誌關聯，完整拆解企業級 SOC 戰情託管的技術規格。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/responsive.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-group">
+        <a href="index.html" class="brand-logo"><span class="brand-mark">A7</span><span class="brand-text"><span class="brand-name">AEGIS CORE</span><span class="brand-sub">曜盾資安戰情中心</span></span></a>
+        <div class="soc-status-badge"><span class="pulse-dot"></span><span>SOC // ONLINE · 0 CRITICAL</span></div>
+      </div>
+      <nav class="main-nav" aria-label="主導覽列">
+        <ul class="nav-links">
+          <li><a href="index.html">首頁</a></li>
+          <li><a href="about.html">關於我們</a></li>
+          <li><a href="services.html">防禦矩陣</a></li>
+          <li><a href="service-detail.html" class="active">方案詳情</a></li>
+          <li><a href="portfolio.html">情資案例</a></li>
+          <li><a href="reviews.html">企業見證</a></li>
+          <li><a href="process.html">導入流程</a></li>
+          <li><a href="blog.html">威脅情資誌</a></li>
+          <li><a href="faq.html">常見問題</a></li>
+          <li><a href="contact.html">聯絡我們</a></li>
+        </ul>
+        <a href="booking.html" class="nav-cta">預約資安健檢</a>
+      </nav>
+      <button type="button" class="menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="mobile-drawer"><span>MENU</span><span>☰</span></button>
+    </div>
+  </header>
+
+  <div class="mobile-drawer-backdrop" data-drawer-backdrop></div>
+  <aside id="mobile-drawer" class="mobile-drawer" data-mobile-drawer>
+    <div class="drawer-header"><span class="mono text-cyan">AEGIS CORE // NAV</span><button type="button" class="drawer-close" data-drawer-close>CLOSE ✕</button></div>
+    <nav class="drawer-links">
+      <a href="index.html"><span>首頁</span><span class="mono">01</span></a>
+      <a href="about.html"><span>關於我們</span><span class="mono">02</span></a>
+      <a href="services.html"><span>防禦矩陣</span><span class="mono">03</span></a>
+      <a href="service-detail.html" class="active"><span>方案詳情</span><span class="mono">04</span></a>
+      <a href="portfolio.html"><span>情資案例</span><span class="mono">05</span></a>
+      <a href="reviews.html"><span>企業見證</span><span class="mono">06</span></a>
+      <a href="process.html"><span>導入流程</span><span class="mono">07</span></a>
+      <a href="blog.html"><span>威脅情資誌</span><span class="mono">08</span></a>
+      <a href="faq.html"><span>常見問題</span><span class="mono">09</span></a>
+      <a href="contact.html"><span>聯絡我們</span><span class="mono">10</span></a>
+      <a href="booking.html"><span>預約資安健檢</span><span class="mono">CTA</span></a>
+    </nav>
+    <div class="drawer-footer"><div class="soc-status-badge"><span class="pulse-dot"></span><span>CSIRT 24/7 待命中</span></div><p>專線：<span class="mono text-cyan">(02) 8758-4409</span></p></div>
+  </aside>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">首頁</a><span>/</span><a href="services.html">防禦矩陣</a><span>/</span><span>方案詳情</span></div>
+        <span class="eyebrow">ARCHITECTURE DEEP DIVE // MOD-01</span>
+        <h1>24/7 MDR 託管偵測與自動化圍堵架構</h1>
+        <p>專為缺乏全天候輪班資安人力、卻需面對勒索軟體與跨雲威脅的中大型企業設計，將告警降噪、威脅獵捕與主機隔離整合為單一託管服務。</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container split-panel">
+        <div class="visual-frame">
+          <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80" alt="24/7 MDR 遙測關聯分析與儀表板" />
+        </div>
+        <div>
+          <span class="eyebrow">TELEMETRY INGESTION</span>
+          <h2 class="section-title">跨端點、網路與雲端的零死角遙測</h2>
+          <p style="color:var(--text-secondary); margin-bottom:18px;">我們不取代您既有的防火牆或 EDR 投資，而是透過標準化 Syslog、API Connector 與輕量化 Collector，在 14 天內將遙測資料匯入曜盾戰情引擎：</p>
+          <div class="matrix-specs" style="border-top:none; padding-top:0;">
+            <div class="spec-row"><span>支援端點平台</span><strong>CrowdStrike / SentinelOne / Defender / Linux Auditd</strong></div>
+            <div class="spec-row"><span>支援網路設備</span><strong>Palo Alto / Fortinet / Cisco / Checkpoint</strong></div>
+            <div class="spec-row"><span>支援雲端稽核</span><strong>AWS CloudTrail / Azure Entra / GCP Audit</strong></div>
+            <div class="spec-row"><span>規則引擎標準</span><strong>1,400+ Sigma &amp; YARA 自研偵測規則</strong></div>
+          </div>
+          <div style="margin-top:24px; display:flex; gap:12px; flex-wrap:wrap;">
+            <a href="booking.html" class="btn btn-primary">申請 14 天免費 POC 實測</a>
+            <a href="process.html" class="btn btn-secondary">查看導入時程</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">AUTOMATED RESPONSE PLAYBOOKS</span>
+          <h2 class="section-title">三層自動圍堵與人工復核機制</h2>
+        </div>
+        <div class="grid-3">
+          <article class="matrix-card">
+            <div class="matrix-card-head"><span class="matrix-code">STEP 01 // TRIAGE</span><span class="matrix-status">&lt; 2 MIN</span></div>
+            <div class="matrix-card-body">
+              <h3>情資關聯與誤報過濾</h3>
+              <p>將原始告警與台灣在地 APT 情資庫（IOC）比對，自動排除合法維運腳本與開發者白名單行為，降低 82% 噪音。</p>
+            </div>
+          </article>
+          <article class="matrix-card">
+            <div class="matrix-card-head"><span class="matrix-code">STEP 02 // CONTAIN</span><span class="matrix-status">&lt; 15 MIN</span></div>
+            <div class="matrix-card-body">
+              <h3>SOAR 預授權主機隔離</h3>
+              <p>經 Tier-2 分析師確認為高風險橫向移動或加密行為時，立即透過 EDR API 執行網路隔離並凍結受駭帳號 Token。</p>
+            </div>
+          </article>
+          <article class="matrix-card">
+            <div class="matrix-card-head"><span class="matrix-code">STEP 03 // RECOVER</span><span class="matrix-status">AUDIT READY</span></div>
+            <div class="matrix-card-body">
+              <h3>根因報告與合規歸檔</h3>
+              <p>產出完整攻擊時間軸（Timeline）、受影響資產清單與修補建議，可直接作為金管會或 ISO 27001 稽核佐證。</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div><a href="index.html" class="brand-logo" style="margin-bottom:12px;"><span class="brand-mark">A7</span><span class="brand-text"><span class="brand-name">AEGIS CORE</span><span class="brand-sub">曜盾資安戰情中心</span></span></a><p style="color:var(--text-secondary); font-size:0.9rem;">專注於 24/7 SOC 託管監控、零信任網路架構與紅隊實戰演練的企業級資安夥伴。</p><div class="iso-badges"><span class="iso-badge">ISO/IEC 27001:2022</span><span class="iso-badge">SOC 2 TYPE II</span><span class="iso-badge">CSA STAR</span><span class="iso-badge">FIRST CSIRT</span></div></div>
+        <div><h3 class="footer-heading">防禦與架構</h3><ul class="footer-links"><li><a href="services.html">防禦矩陣總覽</a></li><li><a href="service-detail.html">24/7 MDR 方案詳情</a></li><li><a href="process.html">四階段導入流程</a></li><li><a href="portfolio.html">情資實戰案例</a></li></ul></div>
+        <div><h3 class="footer-heading">信任與知識庫</h3><ul class="footer-links"><li><a href="about.html">關於曜盾戰情團隊</a></li><li><a href="reviews.html">企業資安長見證</a></li><li><a href="blog.html">威脅情資誌專欄</a></li><li><a href="faq.html">採購與合規 FAQ</a></li></ul></div>
+        <div><h3 class="footer-heading">24/7 CSIRT 緊急通報</h3><ul class="footer-links" style="color:var(--text-secondary); font-size:0.9rem;"><li>專線：<span class="mono text-cyan">(02) 8758-4409</span></li><li>信箱：<span class="mono">soc@aegiscore.tw</span></li><li>地址：台北市南港區經貿二路 188 號 16 樓</li><li><a href="booking.html" class="text-emerald mono">→ 預約企業資安健檢</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><span>&copy; 2026 AEGIS CORE 曜盾資安戰情中心. All rights reserved.</span><span class="mono">TLP:CLEAR // ALL SYSTEMS OPERATIONAL</span></div>
+    </div>
+  </footer>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

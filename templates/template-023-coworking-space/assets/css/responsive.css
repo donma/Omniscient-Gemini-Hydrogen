@@ -1,0 +1,96 @@
+/* ==========================================================================
+   GRIDBASE 格矩共創 — Responsive Rules
+   ========================================================================== */
+
+@media (max-width: 1180px) {
+  .nav-links {
+    display: none;
+  }
+
+  .hamburger-btn {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 1024px) {
+  .hero-main-card {
+    grid-column: span 12;
+  }
+
+  .hero-visual-stack {
+    grid-column: span 12;
+  }
+
+  .bento-span-6,
+  .bento-span-8,
+  .bento-span-4,
+  .bento-span-3 {
+    grid-column: span 6;
+  }
+
+  .plans-grid,
+  .cards-3col {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 18px;
+  }
+
+  .hero-section {
+    padding: 24px 0 44px;
+  }
+
+  .hero-main-card {
+    padding: 28px 22px;
+  }
+
+  .hero-metrics-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .section-block {
+    padding: 48px 0;
+  }
+
+  .section-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .bento-span-6,
+  .bento-span-8,
+  .bento-span-4,
+  .bento-span-3 {
+    grid-column: span 12;
+  }
+
+  .plans-grid,
+  .cards-3col,
+  .cards-2col,
+  .form-grid,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .nav-daypass-cta {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-mini-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .floating-bar {
+    right: 14px;
+    bottom: 14px;
+  }
+}

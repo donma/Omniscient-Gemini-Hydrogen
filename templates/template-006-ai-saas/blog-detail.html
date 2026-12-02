@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>企業級 RAG 架構演進：將幻覺率降至 0.8% 以下｜NexFlow AI 技術專欄</title>
+  <meta name="description" content="深入探討企業級 Hybrid Search（語意向量 + BM25）、RRF 融合排序、Cross-Encoder Rerank 與 Grounding Verifier 護欄實作細節。">
+  <meta property="og:title" content="企業級 RAG 架構演進：將幻覺率降至 0.8% 以下">
+  <meta property="og:description" content="NexFlow AI 技術長陳思穎分享繁體中文企業知識檢索的生產環境調校實戰。">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_TW">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "企業級 RAG 架構演進：如何透過 Hybrid Search 與 Rerank 將幻覺率降至 0.8% 以下",
+    "description": "深入探討企業級 Hybrid Search（語意向量 + BM25）、RRF 融合排序、Cross-Encoder Rerank 與 Grounding Verifier 護欄實作細節。",
+    "image": "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1200&q=80",
+    "datePublished": "2026-11-24T09:00:00+08:00",
+    "dateModified": "2026-11-28T14:30:00+08:00",
+    "author": {
+      "@type": "Person",
+      "name": "陳思穎 (Iris Chen)"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "NexFlow AI 智流雲"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="pill-navbar" aria-label="主導覽列">
+      <a href="index.html" class="brand-logo">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></span>
+        <span>NexFlow AI</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">首頁</a></li>
+        <li><a href="services.html" class="nav-link">解決方案</a></li>
+        <li><a href="portfolio.html" class="nav-link">客戶案例</a></li>
+        <li><a href="process.html" class="nav-link">導入流程</a></li>
+        <li><a href="blog.html" class="nav-link active">技術專欄</a></li>
+        <li><a href="about.html" class="nav-link">關於團隊</a></li>
+        <li class="nav-dropdown">
+          <a href="service-detail.html" class="nav-link">探索更多 ▾</a>
+          <ul class="nav-dropdown-menu">
+            <li><a href="service-detail.html">方案詳情</a></li>
+            <li><a href="reviews.html">客戶見證</a></li>
+            <li><a href="faq.html">常見問題</a></li>
+            <li><a href="blog-detail.html" class="active">專欄文章</a></li>
+            <li><a href="contact.html">聯絡我們</a></li>
+          </ul>
+        </li>
+      </ul>
+      <div class="nav-actions">
+        <a href="contact.html" class="btn-pill btn-glass btn-sm">聯絡我們</a>
+        <a href="booking.html" class="btn-pill btn-primary btn-sm">預約 Demo</a>
+        <button id="mobileMenuBtn" class="mobile-menu-btn" aria-label="開啟選單" aria-expanded="false" aria-controls="mobileDrawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <div id="drawerBackdrop" class="drawer-backdrop"></div>
+  <aside id="mobileDrawer" class="mobile-drawer" aria-label="行動版導覽選單">
+    <div class="drawer-header">
+      <span class="brand-logo">NexFlow AI 導覽</span>
+      <button id="drawerCloseBtn" class="drawer-close" aria-label="關閉選單">✕</button>
+    </div>
+    <ul class="drawer-nav">
+      <li><a href="index.html">首頁</a></li>
+      <li><a href="about.html">關於團隊</a></li>
+      <li><a href="services.html">解決方案</a></li>
+      <li><a href="service-detail.html">方案詳情</a></li>
+      <li><a href="portfolio.html">客戶案例</a></li>
+      <li><a href="reviews.html">客戶見證</a></li>
+      <li><a href="process.html">導入流程</a></li>
+      <li><a href="faq.html">常見問題</a></li>
+      <li><a href="blog.html">技術專欄</a></li>
+      <li><a href="blog-detail.html" class="active">專欄文章</a></li>
+      <li><a href="booking.html">預約 Demo</a></li>
+      <li><a href="contact.html">聯絡我們</a></li>
+    </ul>
+    <a href="booking.html" class="btn-pill btn-primary" style="width:100%; margin-top:auto;">立即預約企業 Demo</a>
+  </aside>
+
+  <main>
+    <section class="page-hero">
+      <div class="container" style="max-width:940px;">
+        <div class="bento-card">
+          <span class="eyebrow-pill">RAG 架構深度解析 · 閱讀時間 8 分鐘</span>
+          <h1 style="font-size:clamp(1.8rem, 3.5vw, 2.7rem); margin:18px 0 16px;">企業級 RAG 架構演進：如何透過 Hybrid Search 與 Rerank 將幻覺率降至 0.8% 以下</h1>
+          <p style="color:var(--text-muted); font-size:0.92rem;">作者：陳思穎 (Iris Chen)，NexFlow AI 共同創辦人暨技術長 · 發布於 2026-11-24</p>
+          <div class="bento-media" style="aspect-ratio: 21 / 9;">
+            <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1200&q=80" alt="企業級 Hybrid RAG 架構演進主視覺">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block" style="padding-top:16px;">
+      <div class="container" style="max-width:940px;">
+        <article class="bento-card article-prose" style="padding:40px;">
+          <h2>一、為什麼純向量檢索在企業場景容易失效？</h2>
+          <p>許多團隊在建置第一版知識庫時，直接將 PDF 切塊後寫入向量資料庫，卻在實際上線後發現：當員工查詢特定「料號代碼（如 NF-8840-TW）」、「法規條號」或「專案縮寫」時，Embedding 模型往往會因為語意過於平滑而召回錯誤的相似段落。</p>
+
+          <h2>二、Hybrid Search + RRF 融合排序管線</h2>
+          <p>在 NexFlow AI 的生產環境中，我們同時執行密集向量檢索（Dense Vector）與稀疏詞彙檢索（BM25），並透過 Reciprocal Rank Fusion (RRF) 將兩路候選集進行分數融合，再交由 Cross-Encoder Reranker 進行 Top-8 精排。</p>
+
+          <pre class="code-block">// NexFlow Hybrid RAG 檢索設定範例
+const retrieval = await nexflow.rag.query({
+  index: "enterprise-compliance-tw",
+  query: "授信合約第14條違約利率上限",
+  hybridWeight: { dense: 0.65, bm25: 0.35 },
+  rerankTopK: 8,
+  groundingThreshold: 0.92
+});</pre>
+
+          <h2>三、Grounding Verifier：最後一哩路的幻覺攔截</h2>
+          <p>即使檢索結果完全正確，LLM 仍可能在長上下文中產生過度推論。我們在輸出前加入輕量級 Grounding Verifier，逐句檢查生成內容是否能對應到原始 Chunk，並強制附上文件名稱與頁碼，成功將生產環境幻覺率壓低至 0.8% 以下。</p>
+
+          <div style="margin-top:34px; padding-top:24px; border-top:1px solid var(--border-subtle); display:flex; justify-content:space-between; flex-wrap:wrap; gap:14px;">
+            <a href="blog.html" class="btn-pill btn-glass btn-sm">← 返回技術專欄列表</a>
+            <a href="booking.html" class="btn-pill btn-primary btn-sm">申請實測 Hybrid RAG 沙盒 →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-newsletter">
+        <div>
+          <h3 style="font-size:1.35rem; font-weight:700; margin-bottom:6px;">訂閱 AI 工程與自動化雙週報</h3>
+          <p style="color:var(--text-secondary); font-size:0.92rem;">每兩週精選 Hybrid RAG 實戰架構、Token 成本優化與台灣企業導入案例。</p>
+        </div>
+        <form class="newsletter-form">
+          <input type="email" placeholder="輸入您的企業信箱..." required aria-label="電子報訂閱信箱">
+          <button type="submit" class="btn-pill btn-primary">訂閱雙週報</button>
+        </form>
+      </div>
+      <div class="footer-sitemap">
+        <div class="footer-col">
+          <a href="index.html" class="brand-logo" style="margin-bottom:14px;">
+            <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></span>
+            <span>NexFlow AI 智流雲</span>
+          </a>
+          <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:16px;">台北市信義區松仁路 89 號 16 樓<br>服務專線：(02) 8789-4200</p>
+          <span class="status-badge">● All Systems Operational (99.99%)</span>
+        </div>
+        <div class="footer-col">
+          <h4>產品與方案</h4>
+          <ul class="footer-links">
+            <li><a href="services.html">解決方案與定價</a></li>
+            <li><a href="service-detail.html">方案架構詳情</a></li>
+            <li><a href="process.html">4 週企業導入流程</a></li>
+            <li><a href="booking.html">預約 Demo 與試用</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>實證與資源</h4>
+          <ul class="footer-links">
+            <li><a href="portfolio.html">客戶成功案例</a></li>
+            <li><a href="reviews.html">客戶見證評價</a></li>
+            <li><a href="blog.html">技術工程專欄</a></li>
+            <li><a href="blog-detail.html">RAG 架構深度文章</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>公司與支援</h4>
+          <ul class="footer-links">
+            <li><a href="about.html">關於團隊</a></li>
+            <li><a href="faq.html">常見問題 FAQ</a></li>
+            <li><a href="contact.html">聯絡我們</a></li>
+            <li><a href="https://line.me" target="_blank" rel="noopener">官方 LINE 技術諮詢</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 NexFlow AI 智流雲股份有限公司. All rights reserved.</span>
+        <span>SOC2 Type II · ISO 27001 · Made in Taipei</span>
+      </div>
+    </div>
+  </footer>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+/* ==========================================================================
+   Template 022 — Responsive Stylesheet
+   ========================================================================== */
+
+@media (max-width: 1180px) {
+  .desktop-nav {
+    display: none;
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+
+  .hub-hero-grid,
+  .page-banner-grid,
+  .guide-split,
+  .essays-notes-grid,
+  .article-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .shelf-ledger-grid,
+  .cards-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 860px) {
+  .status-strip-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .section {
+    padding: 52px 0;
+  }
+
+  .section-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .archive-grid,
+  .cards-2,
+  .essay-feature-card,
+  .salon-cta-band,
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .archive-card {
+    grid-template-columns: 1fr;
+  }
+
+  .archive-thumb {
+    min-height: 200px;
+    max-height: 240px;
+  }
+
+  .salon-cta-band {
+    padding: 32px 24px;
+  }
+
+  .salon-cta-actions {
+    align-items: flex-start;
+  }
+
+  .article-prose {
+    padding: 26px 22px;
+  }
+}
+
+@media (max-width: 580px) {
+  .container {
+    padding: 0 18px;
+  }
+
+  .shelf-ledger-grid,
+  .cards-3,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hub-search-row {
+    flex-direction: column;
+  }
+
+  .curated-index-card {
+    margin-top: 14px;
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .index-card-footer {
+    padding: 22px 18px;
+  }
+
+  .index-card-header-rule {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .guide-path-item {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}

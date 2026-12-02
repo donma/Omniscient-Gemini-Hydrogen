@@ -1,0 +1,63 @@
+/* ==========================================================================
+   NOCTURNE 曜夜沙龍 — Responsive Stylesheet
+   ========================================================================== */
+
+@media (max-width: 1120px) {
+  .nav-links {
+    display: none;
+  }
+
+  .nav-toggle {
+    display: flex;
+  }
+
+  .card-grid-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .split-grid,
+  .tasting-menu-grid,
+  .card-grid-2 {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .section-pad {
+    padding: 72px 0;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --nav-height: 72px;
+  }
+
+  .card-grid-3,
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .lounge-spotlight-track {
+    grid-auto-columns: 86vw;
+  }
+
+  .luxury-form {
+    padding: 24px 20px;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+
+  .floating-reserve-bar {
+    bottom: 16px;
+    right: 16px;
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "id": "template-010",
+  "name": "Architecture Dark",
+  "industryCategory": "空間生活",
+  "industry": ["建築事務所", "空間設計工作室", "企業總部開發"],
+  "colors": ["深炭黑", "清水模灰", "鋼灰", "純白高對比"],
+  "backgroundMode": "dark",
+  "features": [
+    "案例編號索引",
+    "Hover 即時預覽",
+    "階段範疇表",
+    "委託諮詢表單",
+    "等寬座標頁尾",
+    "FAQ 手風琴",
+    "強 SEO",
+    "Organization Schema",
+    "Article Schema",
+    "圖片豐富"
+  ],
+  "layout": ["Case Study Index 案例索引型", "藍圖網格 Hero", "格線導覽列"],
+  "pages": 12,
+  "hasZip": false,
+  "hasPrompt": true,
+  "hasPreview": true,
+  "imageRich": true,
+  "status": "candidate"
+}

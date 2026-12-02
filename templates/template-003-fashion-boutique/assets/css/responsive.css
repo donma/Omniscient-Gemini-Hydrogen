@@ -1,0 +1,125 @@
+/* ==========================================================================
+   MAISON NOIR｜墨韻高訂時裝屋 (T003) — Responsive Rules
+   ========================================================================== */
+
+@media (max-width: 1240px) {
+  .desktop-nav {
+    display: none;
+  }
+
+  .header-inner {
+    padding: 0 1.5rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .container {
+    padding: 0 1.75rem;
+  }
+
+  .section {
+    padding: 5rem 0;
+  }
+
+  .hero-grid,
+  .page-header__grid,
+  .split-editorial {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .lookbook-staggered {
+    gap: 3rem 2rem;
+  }
+
+  .lookbook-item--offset {
+    margin-top: 3rem;
+  }
+
+  .grid-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .process-row {
+    grid-template-columns: 90px 1fr;
+  }
+
+  .process-row > :last-child {
+    grid-column: 2;
+  }
+
+  .footer-cities {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --header-height: 68px;
+  }
+
+  .container {
+    padding: 0 1.25rem;
+  }
+
+  .section {
+    padding: 4rem 0;
+  }
+
+  .section-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-cover {
+    padding-top: calc(var(--header-height) + 2rem);
+    padding-bottom: 3.5rem;
+  }
+
+  .hero-meta-strip {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    margin-top: 2.5rem;
+  }
+
+  .lookbook-staggered,
+  .tailoring-grid,
+  .grid-3,
+  .grid-2,
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .lookbook-item--offset {
+    margin-top: 0;
+  }
+
+  .tailoring-card {
+    padding: 2rem 1.5rem;
+  }
+
+  .process-row {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding: 2.25rem 0;
+  }
+
+  .process-row > :last-child {
+    grid-column: 1;
+  }
+
+  .footer-wordmark {
+    font-size: clamp(2.4rem, 12vw, 4.5rem);
+  }
+
+  .footer-cities {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+
+  .header-cta {
+    display: none;
+  }
+}

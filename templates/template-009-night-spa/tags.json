@@ -1,0 +1,27 @@
+{
+  "id": "template-009",
+  "name": "Night Spa",
+  "industryCategory": "美容健康",
+  "industry": ["夜間芳療 SPA", "頌缽音療", "私人湯屋"],
+  "colors": ["深墨綠", "炭黑", "鼠尾草綠", "霧白文字"],
+  "backgroundMode": "dark",
+  "features": [
+    "療程時間軸",
+    "全景套房展示",
+    "靜謐時段預約 CTA",
+    "體驗四階段流程",
+    "FAQ 手風琴",
+    "表單假送出",
+    "強 SEO",
+    "DaySpa Schema",
+    "Article Schema",
+    "圖片豐富"
+  ],
+  "layout": ["大圖沉浸式 Hero", "居中分割導覽", "感官療癒形象站"],
+  "pages": 12,
+  "hasZip": false,
+  "hasPrompt": true,
+  "hasPreview": true,
+  "imageRich": true,
+  "status": "candidate"
+}

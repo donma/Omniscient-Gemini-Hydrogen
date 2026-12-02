@@ -1,0 +1,95 @@
+/* ==========================================================================
+   Template 019: Home Decor — Responsive Breakpoints
+   ========================================================================== */
+
+@media (max-width: 1180px) {
+  .main-nav {
+    display: none;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  .hero-magazine-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .hero-plate-inset {
+    left: 1rem;
+    bottom: 1rem;
+  }
+
+  .chapter-block {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .chapter-meta {
+    border-right: 0;
+    padding-right: 0;
+    border-bottom: 1px solid var(--border-hairline);
+    padding-bottom: 1rem;
+    grid-column: 1 / -1;
+  }
+
+  .room-stories-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .material-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .footer-directory-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 860px) {
+  .issue-strip-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.2rem;
+  }
+
+  .section-header-split,
+  .page-opener-grid,
+  .spread-feature,
+  .spread-feature.reverse,
+  .voices-grid,
+  .cta-split,
+  .editorial-two-col,
+  .editorial-three-col,
+  .article-layout,
+  .process-steps,
+  .chapter-block {
+    grid-template-columns: 1fr;
+  }
+
+  .spread-feature.reverse .spread-caption-box {
+    order: 0;
+  }
+
+  .form-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 580px) {
+  .room-stories-grid,
+  .material-grid,
+  .footer-directory-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-plate-inset {
+    position: static;
+    width: 100%;
+    margin-top: 1rem;
+  }
+
+  .brand-mark-en {
+    display: none;
+  }
+}
